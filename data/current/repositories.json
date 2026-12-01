@@ -61,7 +61,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 209,
+      "days_since_push": 210,
       "pushed_at": "2026-05-05T04:58:00Z",
       "featured": true,
       "complexity_tier": "Medium"
@@ -87,7 +87,7 @@
       "forks": 0,
       "stage": "Actively Developing",
       "stage_badge": "Active",
-      "days_since_push": 4,
+      "days_since_push": 5,
       "pushed_at": "2026-11-26T06:12:02Z",
       "featured": true,
       "complexity_tier": "High"
@@ -112,7 +112,7 @@
       "stage": "Actively Developing",
       "stage_badge": "Active",
       "days_since_push": 0,
-      "pushed_at": "2026-11-30T10:55:37Z",
+      "pushed_at": "2026-12-01T04:25:23Z",
       "featured": true,
       "complexity_tier": "High"
     },
@@ -135,7 +135,7 @@
       "forks": 0,
       "stage": "Actively Developing",
       "stage_badge": "Active",
-      "days_since_push": 26,
+      "days_since_push": 27,
       "pushed_at": "2026-11-04T08:02:25Z",
       "featured": true,
       "complexity_tier": "High"
@@ -209,7 +209,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 261,
+      "days_since_push": 262,
       "pushed_at": "2026-03-14T04:53:27Z",
       "featured": true,
       "complexity_tier": "High"
@@ -231,7 +231,7 @@
       "forks": 0,
       "stage": "Actively Developing",
       "stage_badge": "Active",
-      "days_since_push": 3,
+      "days_since_push": 4,
       "pushed_at": "2026-11-27T07:26:01Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -252,7 +252,7 @@
       "stage": "Actively Developing",
       "stage_badge": "Active",
       "days_since_push": 0,
-      "pushed_at": "2026-11-30T05:52:03Z",
+      "pushed_at": "2026-11-30T18:10:47Z",
       "featured": false,
       "complexity_tier": "Standard"
     },
@@ -302,7 +302,7 @@
       "forks": 0,
       "stage": "Actively Developing",
       "stage_badge": "Active",
-      "days_since_push": 4,
+      "days_since_push": 5,
       "pushed_at": "2026-11-26T06:12:02Z",
       "featured": true,
       "complexity_tier": "High"
@@ -326,7 +326,7 @@
       "forks": 0,
       "stage": "Actively Developing",
       "stage_badge": "Active",
-      "days_since_push": 26,
+      "days_since_push": 27,
       "pushed_at": "2026-11-04T08:02:25Z",
       "featured": true,
       "complexity_tier": "High"
@@ -346,7 +346,7 @@
       "forks": 0,
       "stage": "Actively Developing",
       "stage_badge": "Active",
-      "days_since_push": 0,
+      "days_since_push": 1,
       "pushed_at": "2026-11-30T05:51:01Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -389,7 +389,7 @@
       "forks": 0,
       "stage": "Maintained & Stable",
       "stage_badge": "Maintained",
-      "days_since_push": 55,
+      "days_since_push": 56,
       "pushed_at": "2026-10-06T07:46:28Z",
       "featured": false,
       "complexity_tier": "Medium"
@@ -409,7 +409,7 @@
       "forks": 0,
       "stage": "Maintained & Stable",
       "stage_badge": "Maintained",
-      "days_since_push": 60,
+      "days_since_push": 61,
       "pushed_at": "2026-10-01T05:28:12Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -429,7 +429,7 @@
       "forks": 0,
       "stage": "Maintained & Stable",
       "stage_badge": "Maintained",
-      "days_since_push": 61,
+      "days_since_push": 62,
       "pushed_at": "2026-09-30T08:46:00Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -454,7 +454,7 @@
       "stage": "Actively Developing",
       "stage_badge": "Active",
       "days_since_push": 0,
-      "pushed_at": "2026-11-30T10:55:37Z",
+      "pushed_at": "2026-12-01T04:25:23Z",
       "featured": true,
       "complexity_tier": "High"
     },
@@ -478,7 +478,7 @@
       "forks": 0,
       "stage": "Maintained & Stable",
       "stage_badge": "Maintained",
-      "days_since_push": 84,
+      "days_since_push": 85,
       "pushed_at": "2026-09-07T09:02:04Z",
       "featured": false,
       "complexity_tier": "Medium"
@@ -498,7 +498,7 @@
       "forks": 0,
       "stage": "Maintained & Stable",
       "stage_badge": "Maintained",
-      "days_since_push": 101,
+      "days_since_push": 102,
       "pushed_at": "2026-08-21T05:27:06Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -542,7 +542,7 @@
       "forks": 0,
       "stage": "Maintained & Stable",
       "stage_badge": "Maintained",
-      "days_since_push": 108,
+      "days_since_push": 109,
       "pushed_at": "2026-08-14T07:57:21Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -647,7 +647,7 @@
       "forks": 0,
       "stage": "Maintained & Stable",
       "stage_badge": "Maintained",
-      "days_since_push": 126,
+      "days_since_push": 127,
       "pushed_at": "2026-07-27T06:11:18Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -711,7 +711,7 @@
       "forks": 0,
       "stage": "Maintained & Stable",
       "stage_badge": "Maintained",
-      "days_since_push": 135,
+      "days_since_push": 136,
       "pushed_at": "2026-07-18T08:24:29Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -731,7 +731,7 @@
       "forks": 0,
       "stage": "Maintained & Stable",
       "stage_badge": "Maintained",
-      "days_since_push": 144,
+      "days_since_push": 145,
       "pushed_at": "2026-07-09T08:34:56Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -751,7 +751,7 @@
       "forks": 0,
       "stage": "Maintained & Stable",
       "stage_badge": "Maintained",
-      "days_since_push": 144,
+      "days_since_push": 145,
       "pushed_at": "2026-07-09T08:09:34Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -791,7 +791,7 @@
       "forks": 0,
       "stage": "Maintained & Stable",
       "stage_badge": "Maintained",
-      "days_since_push": 149,
+      "days_since_push": 150,
       "pushed_at": "2026-07-04T08:38:09Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -811,7 +811,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 154,
+      "days_since_push": 155,
       "pushed_at": "2026-06-29T07:34:12Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -831,7 +831,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 206,
+      "days_since_push": 207,
       "pushed_at": "2026-05-08T04:55:27Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -849,7 +849,7 @@
       "forks": 0,
       "stage": "Showcase / Simulation",
       "stage_badge": "Showcase",
-      "days_since_push": 208,
+      "days_since_push": 209,
       "pushed_at": "2026-05-06T04:19:46Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -869,7 +869,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 209,
+      "days_since_push": 210,
       "pushed_at": "2026-05-05T09:08:16Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -889,7 +889,7 @@
       "forks": 0,
       "stage": "Showcase / Simulation",
       "stage_badge": "Showcase",
-      "days_since_push": 209,
+      "days_since_push": 210,
       "pushed_at": "2026-05-05T06:18:55Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -912,7 +912,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 209,
+      "days_since_push": 210,
       "pushed_at": "2026-05-05T04:58:00Z",
       "featured": true,
       "complexity_tier": "Medium"
@@ -995,7 +995,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 228,
+      "days_since_push": 229,
       "pushed_at": "2026-04-16T07:04:33Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -1015,7 +1015,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 230,
+      "days_since_push": 231,
       "pushed_at": "2026-04-14T07:45:05Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -1075,7 +1075,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 241,
+      "days_since_push": 242,
       "pushed_at": "2026-04-03T07:31:34Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -1095,7 +1095,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 243,
+      "days_since_push": 244,
       "pushed_at": "2026-04-01T08:39:15Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -1115,7 +1115,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 248,
+      "days_since_push": 249,
       "pushed_at": "2026-03-27T06:23:48Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -1135,7 +1135,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 248,
+      "days_since_push": 249,
       "pushed_at": "2026-03-27T05:13:03Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -1155,7 +1155,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 251,
+      "days_since_push": 252,
       "pushed_at": "2026-03-24T08:54:22Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -1175,7 +1175,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 252,
+      "days_since_push": 253,
       "pushed_at": "2026-03-23T04:54:18Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -1195,7 +1195,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 255,
+      "days_since_push": 256,
       "pushed_at": "2026-03-20T07:33:38Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -1240,7 +1240,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 261,
+      "days_since_push": 262,
       "pushed_at": "2026-03-14T04:53:27Z",
       "featured": true,
       "complexity_tier": "High"
@@ -1260,7 +1260,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 262,
+      "days_since_push": 263,
       "pushed_at": "2026-03-13T08:24:34Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -1280,7 +1280,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 263,
+      "days_since_push": 264,
       "pushed_at": "2026-03-12T08:42:35Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -1340,7 +1340,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 273,
+      "days_since_push": 274,
       "pushed_at": "2026-03-02T08:51:11Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -1380,7 +1380,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 278,
+      "days_since_push": 279,
       "pushed_at": "2026-02-25T08:18:34Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -1438,7 +1438,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 437,
+      "days_since_push": 438,
       "pushed_at": "2025-09-18T21:02:01Z",
       "featured": false,
       "complexity_tier": "Standard"
