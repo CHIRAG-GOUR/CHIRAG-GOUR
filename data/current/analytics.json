@@ -6,7 +6,7 @@
   "overall_activity_score": 39.4,
   "technical_growth_score": 99.0,
   "categories": {
-    "Modern Reactive Web": 23,
+    "Modern Reactive Web": 24,
     "Foundation & Systems": 8,
     "EdTech & Serious Games": 16,
     "Creative Full-Stack": 1,
@@ -17,10 +17,10 @@
     "Simulation & Fast AI": 1
   },
   "stages": {
-    "Active": 8,
-    "Maintained": 18,
+    "Maintained": 17,
+    "Active": 10,
     "Archived": 30,
     "Showcase": 3
   },
-  "sync_timestamp": "2026-12-03 09:45:22 UTC"
+  "sync_timestamp": "2026-12-04 07:03:45 UTC"
 }

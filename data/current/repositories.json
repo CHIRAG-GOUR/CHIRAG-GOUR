@@ -1,7 +1,7 @@
 {
   "total_source_repos": 83,
   "categories": {
-    "Modern Reactive Web": 23,
+    "Modern Reactive Web": 24,
     "Foundation & Systems": 8,
     "EdTech & Serious Games": 16,
     "Creative Full-Stack": 1,
@@ -12,8 +12,8 @@
     "Simulation & Fast AI": 1
   },
   "stages": {
-    "Active": 8,
-    "Maintained": 18,
+    "Maintained": 17,
+    "Active": 10,
     "Archived": 30,
     "Showcase": 3
   },
@@ -36,10 +36,10 @@
       ],
       "stars": 0,
       "forks": 0,
-      "stage": "Maintained & Stable",
-      "stage_badge": "Maintained",
-      "days_since_push": 112,
-      "pushed_at": "2026-08-12T11:48:47Z",
+      "stage": "Actively Developing",
+      "stage_badge": "Active",
+      "days_since_push": 0,
+      "pushed_at": "2026-12-04T05:37:27Z",
       "featured": true,
       "complexity_tier": "High"
     },
@@ -61,7 +61,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 212,
+      "days_since_push": 213,
       "pushed_at": "2026-05-05T04:58:00Z",
       "featured": true,
       "complexity_tier": "Medium"
@@ -87,7 +87,7 @@
       "forks": 0,
       "stage": "Actively Developing",
       "stage_badge": "Active",
-      "days_since_push": 7,
+      "days_since_push": 8,
       "pushed_at": "2026-11-26T06:12:02Z",
       "featured": true,
       "complexity_tier": "High"
@@ -111,8 +111,8 @@
       "forks": 0,
       "stage": "Actively Developing",
       "stage_badge": "Active",
-      "days_since_push": 2,
-      "pushed_at": "2026-12-01T04:25:23Z",
+      "days_since_push": 0,
+      "pushed_at": "2026-12-04T05:37:20Z",
       "featured": true,
       "complexity_tier": "High"
     },
@@ -184,7 +184,7 @@
       "forks": 0,
       "stage": "Showcase / Simulation",
       "stage_badge": "Showcase",
-      "days_since_push": 230,
+      "days_since_push": 231,
       "pushed_at": "2026-04-16T11:01:16Z",
       "featured": true,
       "complexity_tier": "Showcase"
@@ -209,13 +209,33 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 264,
+      "days_since_push": 265,
       "pushed_at": "2026-03-14T04:53:27Z",
       "featured": true,
       "complexity_tier": "High"
     }
   ],
   "all_projects": [
+    {
+      "name": "LessonForgeAi",
+      "title": "LessonForgeAi",
+      "category": "Modern Reactive Web",
+      "description": "Active development project.",
+      "html_url": "https://github.com/CHIRAG-GOUR/LessonForgeAi",
+      "live_url": null,
+      "language": "TypeScript",
+      "key_tech": [
+        "TypeScript"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "stage": "Maintained & Stable",
+      "stage_badge": "Maintained",
+      "days_since_push": 98,
+      "pushed_at": "2026-08-27T10:28:37Z",
+      "featured": false,
+      "complexity_tier": "Standard"
+    },
     {
       "name": "chirag-world",
       "title": "chirag world",
@@ -251,8 +271,8 @@
       "forks": 0,
       "stage": "Actively Developing",
       "stage_badge": "Active",
-      "days_since_push": 1,
-      "pushed_at": "2026-12-02T07:30:58Z",
+      "days_since_push": 0,
+      "pushed_at": "2026-12-03T09:45:26Z",
       "featured": false,
       "complexity_tier": "Standard"
     },
@@ -302,7 +322,7 @@
       "forks": 0,
       "stage": "Actively Developing",
       "stage_badge": "Active",
-      "days_since_push": 7,
+      "days_since_push": 8,
       "pushed_at": "2026-11-26T06:12:02Z",
       "featured": true,
       "complexity_tier": "High"
@@ -346,7 +366,7 @@
       "forks": 0,
       "stage": "Actively Developing",
       "stage_badge": "Active",
-      "days_since_push": 3,
+      "days_since_push": 4,
       "pushed_at": "2026-11-30T05:51:01Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -364,10 +384,10 @@
       ],
       "stars": 0,
       "forks": 0,
-      "stage": "Maintained & Stable",
-      "stage_badge": "Maintained",
-      "days_since_push": 53,
-      "pushed_at": "2026-10-10T11:35:34Z",
+      "stage": "Actively Developing",
+      "stage_badge": "Active",
+      "days_since_push": 0,
+      "pushed_at": "2026-12-04T06:57:47Z",
       "featured": false,
       "complexity_tier": "Standard"
     },
@@ -409,7 +429,7 @@
       "forks": 0,
       "stage": "Maintained & Stable",
       "stage_badge": "Maintained",
-      "days_since_push": 63,
+      "days_since_push": 64,
       "pushed_at": "2026-10-01T05:28:12Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -453,8 +473,8 @@
       "forks": 0,
       "stage": "Actively Developing",
       "stage_badge": "Active",
-      "days_since_push": 2,
-      "pushed_at": "2026-12-01T04:25:23Z",
+      "days_since_push": 0,
+      "pushed_at": "2026-12-04T05:37:20Z",
       "featured": true,
       "complexity_tier": "High"
     },
@@ -498,7 +518,7 @@
       "forks": 0,
       "stage": "Maintained & Stable",
       "stage_badge": "Maintained",
-      "days_since_push": 104,
+      "days_since_push": 105,
       "pushed_at": "2026-08-21T05:27:06Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -565,10 +585,10 @@
       ],
       "stars": 0,
       "forks": 0,
-      "stage": "Maintained & Stable",
-      "stage_badge": "Maintained",
-      "days_since_push": 112,
-      "pushed_at": "2026-08-12T11:48:47Z",
+      "stage": "Actively Developing",
+      "stage_badge": "Active",
+      "days_since_push": 0,
+      "pushed_at": "2026-12-04T05:37:27Z",
       "featured": true,
       "complexity_tier": "High"
     },
@@ -587,7 +607,7 @@
       "forks": 0,
       "stage": "Maintained & Stable",
       "stage_badge": "Maintained",
-      "days_since_push": 112,
+      "days_since_push": 113,
       "pushed_at": "2026-08-12T11:48:52Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -607,7 +627,7 @@
       "forks": 0,
       "stage": "Maintained & Stable",
       "stage_badge": "Maintained",
-      "days_since_push": 118,
+      "days_since_push": 119,
       "pushed_at": "2026-08-06T11:38:49Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -627,7 +647,7 @@
       "forks": 0,
       "stage": "Maintained & Stable",
       "stage_badge": "Maintained",
-      "days_since_push": 128,
+      "days_since_push": 129,
       "pushed_at": "2026-07-27T10:04:21Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -647,7 +667,7 @@
       "forks": 0,
       "stage": "Maintained & Stable",
       "stage_badge": "Maintained",
-      "days_since_push": 129,
+      "days_since_push": 130,
       "pushed_at": "2026-07-27T06:11:18Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -671,7 +691,7 @@
       "forks": 0,
       "stage": "Maintained & Stable",
       "stage_badge": "Maintained",
-      "days_since_push": 135,
+      "days_since_push": 136,
       "pushed_at": "2026-07-20T11:20:42Z",
       "featured": false,
       "complexity_tier": "Medium"
@@ -691,7 +711,7 @@
       "forks": 0,
       "stage": "Maintained & Stable",
       "stage_badge": "Maintained",
-      "days_since_push": 135,
+      "days_since_push": 136,
       "pushed_at": "2026-07-20T09:57:31Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -771,7 +791,7 @@
       "forks": 0,
       "stage": "Maintained & Stable",
       "stage_badge": "Maintained",
-      "days_since_push": 148,
+      "days_since_push": 149,
       "pushed_at": "2026-07-07T10:11:24Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -831,7 +851,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 209,
+      "days_since_push": 210,
       "pushed_at": "2026-05-08T04:55:27Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -849,7 +869,7 @@
       "forks": 0,
       "stage": "Showcase / Simulation",
       "stage_badge": "Showcase",
-      "days_since_push": 211,
+      "days_since_push": 212,
       "pushed_at": "2026-05-06T04:19:46Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -889,7 +909,7 @@
       "forks": 0,
       "stage": "Showcase / Simulation",
       "stage_badge": "Showcase",
-      "days_since_push": 212,
+      "days_since_push": 213,
       "pushed_at": "2026-05-05T06:18:55Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -912,7 +932,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 212,
+      "days_since_push": 213,
       "pushed_at": "2026-05-05T04:58:00Z",
       "featured": true,
       "complexity_tier": "Medium"
@@ -930,7 +950,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 225,
+      "days_since_push": 226,
       "pushed_at": "2026-04-21T10:14:07Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -955,7 +975,7 @@
       "forks": 0,
       "stage": "Showcase / Simulation",
       "stage_badge": "Showcase",
-      "days_since_push": 230,
+      "days_since_push": 231,
       "pushed_at": "2026-04-16T11:01:16Z",
       "featured": true,
       "complexity_tier": "Showcase"
@@ -975,7 +995,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 230,
+      "days_since_push": 231,
       "pushed_at": "2026-04-16T10:06:51Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -1035,7 +1055,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 240,
+      "days_since_push": 241,
       "pushed_at": "2026-04-06T12:06:24Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -1055,7 +1075,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 243,
+      "days_since_push": 244,
       "pushed_at": "2026-04-03T11:20:20Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -1115,7 +1135,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 251,
+      "days_since_push": 252,
       "pushed_at": "2026-03-27T06:23:48Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -1135,7 +1155,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 251,
+      "days_since_push": 252,
       "pushed_at": "2026-03-27T05:13:03Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -1175,7 +1195,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 255,
+      "days_since_push": 256,
       "pushed_at": "2026-03-23T04:54:18Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -1215,7 +1235,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 260,
+      "days_since_push": 261,
       "pushed_at": "2026-03-17T11:29:25Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -1240,7 +1260,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 264,
+      "days_since_push": 265,
       "pushed_at": "2026-03-14T04:53:27Z",
       "featured": true,
       "complexity_tier": "High"
@@ -1300,7 +1320,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 270,
+      "days_since_push": 271,
       "pushed_at": "2026-03-07T11:05:39Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -1320,7 +1340,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 270,
+      "days_since_push": 271,
       "pushed_at": "2026-03-07T09:47:43Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -1360,7 +1380,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 278,
+      "days_since_push": 279,
       "pushed_at": "2026-02-27T11:14:10Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -1400,7 +1420,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 292,
+      "days_since_push": 293,
       "pushed_at": "2026-02-13T11:47:57Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -1418,7 +1438,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 412,
+      "days_since_push": 413,
       "pushed_at": "2025-10-16T11:35:23Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -1438,7 +1458,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 440,
+      "days_since_push": 441,
       "pushed_at": "2025-09-18T21:02:01Z",
       "featured": false,
       "complexity_tier": "Standard"
