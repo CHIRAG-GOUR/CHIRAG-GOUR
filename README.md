@@ -142,8 +142,9 @@
 
 <br/><br/>
 
-<sub><b>PLAYER WALL</b> · 1 player · 1 credits inserted</sub>
+<sub><b>PLAYER WALL</b> · 2 players · 2 credits inserted</sub>
 <br/><br/>
+<a href="https://github.com/Aditya-codes88" title="Player 2 · @Aditya-codes88"><img src="https://github.com/Aditya-codes88.png?size=80" width="40" alt="@Aditya-codes88"/></a>
 <a href="https://github.com/CHIRAG-GOUR" title="Player 1 · @CHIRAG-GOUR"><img src="https://github.com/CHIRAG-GOUR.png?size=80" width="40" alt="@CHIRAG-GOUR"/></a>
 
 <br/><br/><br/>
