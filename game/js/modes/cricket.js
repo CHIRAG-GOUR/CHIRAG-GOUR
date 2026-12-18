@@ -202,8 +202,8 @@ export function createCricket(api) {
       this.look = new THREE.Vector3(0, 1, 8);
       this.setOver(0);
       this.newBall(2.4);
-      setHud({ mode: 'BACKYARD CRICKET', scoreLabel: 'RUNS', score: 0, best: this.best, lives: this.wickets });
-      banner(`ADI TO BOWL<br><small>${isTouch ? 'tap where you want to hit' : 'click where you want to hit · or arrows + space'} · time it as the ball arrives</small>`, 2600);
+      setHud({ mode: isTouch ? 'CRICKET' : 'BACKYARD CRICKET', scoreLabel: 'RUNS', score: 0, best: this.best, lives: this.wickets });
+      banner(`ADI TO BOWL<br><small>${isTouch ? 'tap the field to hit there' : 'click the field to hit there · or arrows + space'}</small>`, 2600);
       sfx.start();
     },
     exit() {
@@ -383,11 +383,20 @@ export function createCricket(api) {
         }
       }
 
-      // side-on camera from square leg: bowler on the left, batter on the right (screen right = -z); follows a struck ball a little
+      // landscape: side-on from square leg, bowler on the left, batter on the right (screen right = -z).
+      // portrait (phones): behind the batter looking down the pitch, so the whole 17 m strip fits the tall screen.
+      // Both follow a struck ball a little; in portrait the camera also rises when it goes behind him.
       const portrait = camera.aspect < 0.9;
-      camera.position.set(portrait ? 20 : 13, portrait ? 7 : 4.4, 8.5);
       const flying = this.hit && this.ball.visible && (this.state === 'hit' || this.state === 'done');
-      const want = flying ? V.set(P.x * 0.45, Math.min(5, 1 + P.y * 0.5), 8 + (P.z - 8) * 0.45) : V.set(0, 1.1, 8.5);
+      let want;
+      if (portrait) {
+        const behind = flying ? Math.max(0, -P.z) : 0;
+        camera.position.set(-1.4, 4.4 + behind * 0.5, -7.5 - behind * 0.3);
+        want = flying ? V.set(P.x * 0.6, Math.min(4, 0.8 + P.y * 0.5), Math.max(3, P.z * 0.7)) : V.set(0, 0.2, 8.5);
+      } else {
+        camera.position.set(13, 4.4, 8.5);
+        want = flying ? V.set(P.x * 0.45, Math.min(5, 1 + P.y * 0.5), 8 + (P.z - 8) * 0.45) : V.set(0, 1.1, 8.5);
+      }
       this.look.lerp(want, Math.min(1, dt * 3));
       camera.lookAt(this.look);
     },
