@@ -14,6 +14,7 @@ const modes = {
   space: createSpace(api),
   ladders: createLadders(api),
   cricket: createCricket(api),
+  cricketbowl: createCricket(api, { bowl: true }),
 };
 let mode = null;
 if (location.hostname === 'localhost') window.__modes = modes; // local playtesting only
@@ -46,6 +47,8 @@ function refreshBests() {
   $('best-snake').textContent = store.get('best-snake');
   $('best-space').textContent = store.get('best-space');
   $('best-cricket').textContent = store.get('best-cricket');
+  const spell = store.get('best-cricketbowl'); // wickets * 100 + (99 - runs conceded)
+  $('best-cricketbowl').textContent = spell ? `${Math.floor(spell / 100)} WKTS · ${99 - (spell % 100)} RUNS` : '–';
   const rec = store.get('ladders-record', { chirag: 0, you: 0 });
   $('best-ladders').textContent = `CHIRAG ${rec.chirag} – ${rec.you} YOU`;
 }
@@ -98,8 +101,9 @@ window.addEventListener('keyup', e => { if (mode && mode.onKey) mode.onKey(e.key
 let touch0 = null;
 const canvasEl = $('c');
 canvasEl.addEventListener('touchstart', e => { touch0 = e.touches[0]; }, { passive: true });
-// cricket: tap / click anywhere on the field to swing
-canvasEl.addEventListener('pointerdown', e => { if (mode === modes.cricket) modes.cricket.swing(e); });
+// cricket: tap / click the field to swing there (batting) or to pitch the ball there (bowling)
+canvasEl.addEventListener('pointerdown', e => mode?.tap?.(e));
+canvasEl.addEventListener('pointermove', e => mode?.hover?.(e));
 canvasEl.addEventListener('touchend', e => {
   if (!touch0 || mode !== modes.snake) return;
   const t = e.changedTouches[0], dx = t.clientX - touch0.clientX, dy = t.clientY - touch0.clientY;
