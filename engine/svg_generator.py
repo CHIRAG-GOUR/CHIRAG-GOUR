@@ -7,6 +7,56 @@ into GitHub without solid white cards, frames, or blinding backgrounds.
 import os
 from typing import Dict, Any
 
+
+# Roles typed out under the name, one after another (GitHub strips JavaScript from READMEs, so this is the
+# SVG/CSS equivalent of a typewriter animation: a stepped clip reveals each role letter by letter).
+ROLES = [
+    ("Software Engineer", "#38BDF8"),
+    ("SDE - 1", "#34D399"),
+    ("Full-Stack Engineer", "#C084FC"),
+    ("Product Associate (Full-Stack Engineering)", "#FBBF24"),
+    ("Product Builder", "#F472B6"),
+    ("Computer Science Engineer", "#38BDF8"),
+]
+ROLE_SLOT = 3.6   # seconds per role: type, hold, erase
+ROLE_FONT = 19
+ROLE_CHAR = ROLE_FONT * 0.6  # monospace advance
+
+
+def roles_typewriter(x: int, y: int) -> str:
+    """SVG fragment: '> ' prompt, then each role typed and erased in turn, with a block cursor that follows."""
+    n = len(ROLES)
+    total = ROLE_SLOT * n
+    pct = lambda t: f"{100 * t / total:.3f}%"
+    css, body = [], []
+    prompt_w = 2 * ROLE_CHAR
+    for i, (role, color) in enumerate(ROLES):
+        w = len(role) * ROLE_CHAR
+        t0 = i * ROLE_SLOT
+        typed, held, erased = t0 + 1.2, t0 + ROLE_SLOT - 0.6, t0 + ROLE_SLOT - 0.05
+        steps = len(role)
+        # keyframes on the shared clock: hidden, type (stepped), hold, erase (stepped), hidden
+        css.append(f"""@keyframes rt{i} {{ 0%, {pct(t0)} {{ transform: scaleX(0); }} {pct(typed)}, {pct(held)} {{ transform: scaleX(1); }} {pct(erased)}, 100% {{ transform: scaleX(0); }} }}
+.rt{i} {{ animation: rt{i} {total}s infinite; animation-timing-function: steps({steps}, end); }}
+@keyframes rc{i} {{ 0%, {pct(t0)} {{ transform: translateX(0); opacity: 0; }} {pct(t0 + 0.01)} {{ opacity: 1; }} {pct(typed)}, {pct(held)} {{ transform: translateX({w:.1f}px); opacity: 1; }} {pct(erased)} {{ transform: translateX(0); opacity: 1; }} {pct(erased + 0.01)}, 100% {{ transform: translateX(0); opacity: 0; }} }}
+.rc{i} {{ animation: rc{i} {total}s infinite; animation-timing-function: steps({steps}, end); }}""")
+        body.append(f"""    <clipPath id="rclip{i}"><rect class="rt{i}" x="{x + prompt_w:.1f}" y="{y - ROLE_FONT}" width="{w + 2:.1f}" height="{ROLE_FONT + 8}" style="transform-box: fill-box; transform-origin: left center;"/></clipPath>
+    <text x="{x + prompt_w:.1f}" y="{y}" fill="{color}" clip-path="url(#rclip{i})">{role}</text>
+    <g class="rc{i}"><rect class="role-cursor" x="{x + prompt_w + 1:.1f}" y="{y - ROLE_FONT + 3}" width="{ROLE_CHAR * 0.85:.1f}" height="{ROLE_FONT}" fill="{color}"/></g>""")
+    return (
+        f"""  <style><![CDATA[
+{chr(10).join(css)}
+@keyframes roleBlink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0.15; }} }}
+.role-cursor {{ animation: roleBlink 0.8s infinite; }}
+  ]]></style>
+  <!-- Roles: typed one after another under the name -->
+  <g font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="{ROLE_FONT}" font-weight="800">
+    <text x="{x}" y="{y}" fill="#64748B">&gt;</text>
+{chr(10).join(body)}
+  </g>"""
+    )
+
+
 class SVGGenerator:
     def __init__(self, output_dir: str):
         self.output_dir = output_dir
@@ -19,7 +69,7 @@ class SVGGenerator:
         print(f"[SVG] Generated transparent {filename}")
 
     def generate_identity_header(self, profile: Dict[str, Any], sync_time: str):
-        """Clean header with animated classy developer typography, Computer Science Engineer title, and dope tagline."""
+        """Clean header: animated name, the roles typed out one by one beneath it, and the tagline."""
         svg = f"""<svg width="880" height="180" viewBox="0 0 880 180" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <!-- Shimmering Developer Gradient for Name -->
@@ -75,10 +125,7 @@ class SVGGenerator:
     </text>
   </g>
 
-  <!-- Professional Title: Computer Science Engineer -->
-  <text x="0" y="100" fill="#38BDF8" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" font-weight="800" letter-spacing="2">
-    COMPUTER SCIENCE ENGINEER
-  </text>
+{roles_typewriter(0, 103)}
 
   <!-- Dope Tagline -->
   <text x="0" y="132" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="500">
@@ -94,6 +141,45 @@ class SVGGenerator:
   </g>
 </svg>"""
         self._save("identity-header.svg", svg)
+
+    def generate_world_portfolio(self):
+        """Dark card linking to Chirag's World, the walkable 3D city portfolio (chirag-world.vercel.app)."""
+        bld = []
+        for i, (x, w, h, c) in enumerate([(520, 46, 92, "#1E293B"), (572, 38, 128, "#243244"), (616, 54, 70, "#1E293B"),
+                                          (676, 34, 150, "#2A3A50"), (716, 50, 104, "#1E293B"), (772, 40, 82, "#243244"),
+                                          (818, 44, 118, "#1E293B")]):
+            bld.append(f'<rect x="{x}" y="{200 - h}" width="{w}" height="{h}" rx="3" fill="{c}"/>')
+            for wy in range(200 - h + 10, 192, 14):
+                for wx in range(x + 7, x + w - 8, 11):
+                    d = (wx * 7 + wy * 3 + i) % 5
+                    if d < 2:
+                        bld.append(f'<rect x="{wx}" y="{wy}" width="5" height="6" fill="#FBBF24" opacity="0.75">'
+                                   f'<animate attributeName="opacity" values="0.75;0.25;0.75" dur="{3 + d}s" repeatCount="indefinite"/></rect>')
+        svg = f"""<svg width="880" height="210" viewBox="0 0 880 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="1" y="1" width="878" height="208" rx="18" fill="#0D1117" stroke="#30363D" stroke-width="2"/>
+  <defs>
+    <linearGradient id="wsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1220"/><stop offset="1" stop-color="#1B2740"/></linearGradient>
+    <clipPath id="wclip"><rect x="500" y="12" width="366" height="186" rx="12"/></clipPath>
+  </defs>
+  <g clip-path="url(#wclip)">
+    <rect x="500" y="12" width="366" height="186" fill="url(#wsky)"/>
+    <circle cx="560" cy="58" r="16" fill="#FBBF24" opacity="0.85"/>
+    {''.join(bld)}
+    <rect x="500" y="190" width="366" height="8" fill="#334155"/>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="-60 0; 380 0" dur="7s" repeatCount="indefinite"/>
+      <rect x="500" y="181" width="30" height="9" rx="3" fill="#EC6B12"/><circle cx="506" cy="191" r="4" fill="#111"/><circle cx="525" cy="191" r="4" fill="#111"/>
+    </g>
+  </g>
+  <text x="36" y="48" fill="#8B949E" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700" letter-spacing="2">PORTFOLIO · OPEN WORLD</text>
+  <text x="36" y="92" fill="#F0F6FC" font-family="'Space Grotesk', 'Segoe UI', sans-serif" font-size="34" font-weight="900">Chirag&#8217;s World</text>
+  <text x="36" y="124" fill="#C9D1D9" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="15">Walk, drive or ride through a 3D city of my</text>
+  <text x="36" y="146" fill="#C9D1D9" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="15">projects, career and skills — right in the browser.</text>
+  <rect x="36" y="162" width="212" height="32" rx="9" fill="#EC6B12"/>
+  <text x="142" y="183" text-anchor="middle" fill="#FFFFFF" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="800">▶ ENTER THE CITY</text>
+  <text x="262" y="183" fill="#8B949E" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">chirag-world.vercel.app</text>
+</svg>"""
+        self._save("world-portfolio.svg", svg)
 
     def generate_commit_ticker(self, commit_hash: str = "b710063", repo_name: str = "poa-skippi", commit_msg: str = "deploy: live 3D Shark Tank case study on Firebase"):
         """Live 'Currently Building' Commit Ticker: Subtle 1-line dark terminal ticker."""

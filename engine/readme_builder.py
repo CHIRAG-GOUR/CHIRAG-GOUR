@@ -17,6 +17,7 @@ from typing import Dict, Any, List, Optional, Tuple
 from generate_game_ui import GAME_URL, MENU, insert_coin_url, generate_cartridges, load_players, DATA_DIR
 
 ASSET = "assets/generated"
+WORLD_URL = "https://chirag-world.vercel.app"  # the 3D city portfolio (separate repo: chirag-world)
 GAME = f"{ASSET}/game"
 
 
@@ -96,6 +97,7 @@ class ReadmeBuilder:
         zeeprep_url = zeeprep.get("live_url") or zeeprep.get("html_url") or f"https://github.com/{self.username}/ZeePrep-MobileApp"
 
         play_row = "\n&nbsp;\n".join([
+            _link(WORLD_URL, f'<img src="{_badge("🌆 3D PORTFOLIO", "CHIRAG WORLD", "EC6B12", "threedotjs")}" alt="Open Chirag\'s World, the 3D city portfolio"/>'),
             _link(GAME_URL, f'<img src="{_badge("▶ PRESS START", "3D GAME", "8A9A3E", "threedotjs")}" alt="Play Chirag: The Game"/>'),
             _link(f"{GAME_URL}?mode=snake", f'<img src="{_badge("🐍 SNAKE", "RIDE", "39D353")}" alt="Play Snake Ride"/>'),
             _link(f"{GAME_URL}?mode=space", f'<img src="{_badge("🚀 SPACE", "DEFENDER", "38BDF8")}" alt="Play Space Defender"/>'),
@@ -107,7 +109,11 @@ class ReadmeBuilder:
 <a name="top"></a>
 
 <!-- ═════════════ TITLE SCREEN ═════════════ -->
-{_img(f"{ASSET}/identity-header.svg", "Chirag Gour — Computer Science Engineer")}
+{_img(f"{ASSET}/identity-header.svg", "Chirag Gour — Software Engineer · SDE-1 · Full-Stack Engineer · Product Associate · Product Builder")}
+
+<br/><br/>
+
+{_link(WORLD_URL, _img(f"{ASSET}/world-portfolio.svg", "Chirag's World — my portfolio as a 3D city you can walk, drive and ride through. Click to enter"))}
 
 <br/><br/>
 

@@ -3,7 +3,11 @@
 <a name="top"></a>
 
 <!-- ═════════════ TITLE SCREEN ═════════════ -->
-<img src="assets/generated/identity-header.svg" alt="Chirag Gour — Computer Science Engineer" width="100%"/>
+<img src="assets/generated/identity-header.svg" alt="Chirag Gour — Software Engineer · SDE-1 · Full-Stack Engineer · Product Associate · Product Builder" width="100%"/>
+
+<br/><br/>
+
+<a href="https://chirag-world.vercel.app"><img src="assets/generated/world-portfolio.svg" alt="Chirag's World — my portfolio as a 3D city you can walk, drive and ride through. Click to enter" width="100%"/></a>
 
 <br/><br/>
 
@@ -122,6 +126,8 @@
 
 <br/><br/>
 
+<a href="https://chirag-world.vercel.app"><img src="https://img.shields.io/badge/🌆_3D_PORTFOLIO-CHIRAG_WORLD-EC6B12?style=for-the-badge&labelColor=161B22&logo=threedotjs&logoColor=white" alt="Open Chirag's World, the 3D city portfolio"/></a>
+&nbsp;
 <a href="https://chirag-gour.github.io/CHIRAG-GOUR/"><img src="https://img.shields.io/badge/▶_PRESS_START-3D_GAME-8A9A3E?style=for-the-badge&labelColor=161B22&logo=threedotjs&logoColor=white" alt="Play Chirag: The Game"/></a>
 &nbsp;
 <a href="https://chirag-gour.github.io/CHIRAG-GOUR/?mode=snake"><img src="https://img.shields.io/badge/🐍_SNAKE-RIDE-39D353?style=for-the-badge&labelColor=161B22" alt="Play Snake Ride"/></a>

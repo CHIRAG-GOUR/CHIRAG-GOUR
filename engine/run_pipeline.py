@@ -166,6 +166,7 @@ def main():
     generate_neofetch_svg()
     generate_skyline_game_svg()
     svg_gen.generate_identity_header(profile, sync_time_str)
+    svg_gen.generate_world_portfolio()
     svg_gen.generate_portfolio_skills()
     svg_gen.generate_mobile_phone_mockup()
     svg_gen.generate_achievement_trophies()

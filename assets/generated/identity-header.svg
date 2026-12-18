@@ -53,10 +53,56 @@
     </text>
   </g>
 
-  <!-- Professional Title: Computer Science Engineer -->
-  <text x="0" y="100" fill="#38BDF8" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" font-weight="800" letter-spacing="2">
-    COMPUTER SCIENCE ENGINEER
-  </text>
+  <style><![CDATA[
+@keyframes rt0 { 0%, 0.000% { transform: scaleX(0); } 5.556%, 13.889% { transform: scaleX(1); } 16.435%, 100% { transform: scaleX(0); } }
+.rt0 { animation: rt0 21.6s infinite; animation-timing-function: steps(17, end); }
+@keyframes rc0 { 0%, 0.000% { transform: translateX(0); opacity: 0; } 0.046% { opacity: 1; } 5.556%, 13.889% { transform: translateX(193.8px); opacity: 1; } 16.435% { transform: translateX(0); opacity: 1; } 16.481%, 100% { transform: translateX(0); opacity: 0; } }
+.rc0 { animation: rc0 21.6s infinite; animation-timing-function: steps(17, end); }
+@keyframes rt1 { 0%, 16.667% { transform: scaleX(0); } 22.222%, 30.556% { transform: scaleX(1); } 33.102%, 100% { transform: scaleX(0); } }
+.rt1 { animation: rt1 21.6s infinite; animation-timing-function: steps(7, end); }
+@keyframes rc1 { 0%, 16.667% { transform: translateX(0); opacity: 0; } 16.713% { opacity: 1; } 22.222%, 30.556% { transform: translateX(79.8px); opacity: 1; } 33.102% { transform: translateX(0); opacity: 1; } 33.148%, 100% { transform: translateX(0); opacity: 0; } }
+.rc1 { animation: rc1 21.6s infinite; animation-timing-function: steps(7, end); }
+@keyframes rt2 { 0%, 33.333% { transform: scaleX(0); } 38.889%, 47.222% { transform: scaleX(1); } 49.769%, 100% { transform: scaleX(0); } }
+.rt2 { animation: rt2 21.6s infinite; animation-timing-function: steps(19, end); }
+@keyframes rc2 { 0%, 33.333% { transform: translateX(0); opacity: 0; } 33.380% { opacity: 1; } 38.889%, 47.222% { transform: translateX(216.6px); opacity: 1; } 49.769% { transform: translateX(0); opacity: 1; } 49.815%, 100% { transform: translateX(0); opacity: 0; } }
+.rc2 { animation: rc2 21.6s infinite; animation-timing-function: steps(19, end); }
+@keyframes rt3 { 0%, 50.000% { transform: scaleX(0); } 55.556%, 63.889% { transform: scaleX(1); } 66.435%, 100% { transform: scaleX(0); } }
+.rt3 { animation: rt3 21.6s infinite; animation-timing-function: steps(42, end); }
+@keyframes rc3 { 0%, 50.000% { transform: translateX(0); opacity: 0; } 50.046% { opacity: 1; } 55.556%, 63.889% { transform: translateX(478.8px); opacity: 1; } 66.435% { transform: translateX(0); opacity: 1; } 66.481%, 100% { transform: translateX(0); opacity: 0; } }
+.rc3 { animation: rc3 21.6s infinite; animation-timing-function: steps(42, end); }
+@keyframes rt4 { 0%, 66.667% { transform: scaleX(0); } 72.222%, 80.556% { transform: scaleX(1); } 83.102%, 100% { transform: scaleX(0); } }
+.rt4 { animation: rt4 21.6s infinite; animation-timing-function: steps(15, end); }
+@keyframes rc4 { 0%, 66.667% { transform: translateX(0); opacity: 0; } 66.713% { opacity: 1; } 72.222%, 80.556% { transform: translateX(171.0px); opacity: 1; } 83.102% { transform: translateX(0); opacity: 1; } 83.148%, 100% { transform: translateX(0); opacity: 0; } }
+.rc4 { animation: rc4 21.6s infinite; animation-timing-function: steps(15, end); }
+@keyframes rt5 { 0%, 83.333% { transform: scaleX(0); } 88.889%, 97.222% { transform: scaleX(1); } 99.769%, 100% { transform: scaleX(0); } }
+.rt5 { animation: rt5 21.6s infinite; animation-timing-function: steps(25, end); }
+@keyframes rc5 { 0%, 83.333% { transform: translateX(0); opacity: 0; } 83.380% { opacity: 1; } 88.889%, 97.222% { transform: translateX(285.0px); opacity: 1; } 99.769% { transform: translateX(0); opacity: 1; } 99.815%, 100% { transform: translateX(0); opacity: 0; } }
+.rc5 { animation: rc5 21.6s infinite; animation-timing-function: steps(25, end); }
+@keyframes roleBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.15; } }
+.role-cursor { animation: roleBlink 0.8s infinite; }
+  ]]></style>
+  <!-- Roles: typed one after another under the name -->
+  <g font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="19" font-weight="800">
+    <text x="0" y="103" fill="#64748B">&gt;</text>
+    <clipPath id="rclip0"><rect class="rt0" x="22.8" y="84" width="195.8" height="27" style="transform-box: fill-box; transform-origin: left center;"/></clipPath>
+    <text x="22.8" y="103" fill="#38BDF8" clip-path="url(#rclip0)">Software Engineer</text>
+    <g class="rc0"><rect class="role-cursor" x="23.8" y="87" width="9.7" height="19" fill="#38BDF8"/></g>
+    <clipPath id="rclip1"><rect class="rt1" x="22.8" y="84" width="81.8" height="27" style="transform-box: fill-box; transform-origin: left center;"/></clipPath>
+    <text x="22.8" y="103" fill="#34D399" clip-path="url(#rclip1)">SDE - 1</text>
+    <g class="rc1"><rect class="role-cursor" x="23.8" y="87" width="9.7" height="19" fill="#34D399"/></g>
+    <clipPath id="rclip2"><rect class="rt2" x="22.8" y="84" width="218.6" height="27" style="transform-box: fill-box; transform-origin: left center;"/></clipPath>
+    <text x="22.8" y="103" fill="#C084FC" clip-path="url(#rclip2)">Full-Stack Engineer</text>
+    <g class="rc2"><rect class="role-cursor" x="23.8" y="87" width="9.7" height="19" fill="#C084FC"/></g>
+    <clipPath id="rclip3"><rect class="rt3" x="22.8" y="84" width="480.8" height="27" style="transform-box: fill-box; transform-origin: left center;"/></clipPath>
+    <text x="22.8" y="103" fill="#FBBF24" clip-path="url(#rclip3)">Product Associate (Full-Stack Engineering)</text>
+    <g class="rc3"><rect class="role-cursor" x="23.8" y="87" width="9.7" height="19" fill="#FBBF24"/></g>
+    <clipPath id="rclip4"><rect class="rt4" x="22.8" y="84" width="173.0" height="27" style="transform-box: fill-box; transform-origin: left center;"/></clipPath>
+    <text x="22.8" y="103" fill="#F472B6" clip-path="url(#rclip4)">Product Builder</text>
+    <g class="rc4"><rect class="role-cursor" x="23.8" y="87" width="9.7" height="19" fill="#F472B6"/></g>
+    <clipPath id="rclip5"><rect class="rt5" x="22.8" y="84" width="287.0" height="27" style="transform-box: fill-box; transform-origin: left center;"/></clipPath>
+    <text x="22.8" y="103" fill="#38BDF8" clip-path="url(#rclip5)">Computer Science Engineer</text>
+    <g class="rc5"><rect class="role-cursor" x="23.8" y="87" width="9.7" height="19" fill="#38BDF8"/></g>
+  </g>
 
   <!-- Dope Tagline -->
   <text x="0" y="132" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="500">
