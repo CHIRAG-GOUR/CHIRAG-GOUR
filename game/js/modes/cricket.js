@@ -2,13 +2,14 @@
 // over each; whoever isn't bowling fields. Two overs, three wickets.
 // Timing sets the power (on time = six, a touch off = four or a couple, way off = top edge or bowled);
 // the shot goes where you aim: click / tap the field, or hold the arrow keys (screen directions) and press space.
-// BOWL mode flips it: you are Chirag bowling right-arm at Adi then Siddhu (both bat left-handed, the other one
+// BOWL mode flips it: you are Chirag bowling right-arm at Adi then Siddhu (right-handed batters, the other one
 // fields). You pick where each ball pitches and its pace; they chase TARGET. Straight yorkers and good-length
 // balls are hard to hit, a change of pace fools them, loose balls go for six.
 import * as THREE from 'three';
 import { scene, camera, setLights, mesh, std, toon, particles, sfx, store, isTouch, toast, banner, setHud, setScore, setLives, audio, $ } from '../core.js';
 import { chirag, Pose, makeCharacter, CHIRAG } from '../character.js';
 import * as W from '../world.js';
+import { say, sound } from '../commentary.js';
 
 const G = 9.8;
 const BALL_R = 0.11;
@@ -38,7 +39,7 @@ const DELIVERIES = [ // where the ball pitches (z) and a name for the commentary
   { zb: [7.0, 8.6], name: 'bouncer', w: 1 },
 ];
 
-// Chirag's friends: slim, a little taller than him, both left-handed (bowl left-arm, bat left-handed)
+// Chirag's friends: slim, a little taller than him, both bowl left-arm (and bat right-handed)
 const FRIENDS = [
   { name: 'ADI', P: { ...CHIRAG, skin: 0xb07a52, hair: 0x15100d, hoodie: 0x1d4ed8, hood: 0x1e3a8a, jeans: 0x1f2937, cuff: 0x111827, text: 'ADI', textStroke: '#172554' } },
   { name: 'SIDDHU', P: { ...CHIRAG, skin: 0xd8a27a, hair: 0x241a14, hoodie: 0xb91c1c, hood: 0x7f1d1d, jeans: 0x475569, cuff: 0x334155, text: 'SIDDHU', textStroke: '#450a0a' } },
@@ -195,6 +196,7 @@ export function createCricket(api, { bowl = false } = {}) {
       setLights({ sky: 0xfff1d6, ground: 0x3f6b35, hemiI: 1.3, sunColor: 0xfff0d0, sunI: 2.6, sunPos: [10, 16, 8], rimColor: 0xffc58a, rimI: 0.9, rimPos: [-6, 6, -10], box: 26, exposure: 1.05, bloomStrength: 0.35 });
       this.group.add(chirag, ...friends);
       this.bat = makeBat();
+      this.group.add(this.bat); // world space: yaw toward the bowler / the shot, whoever is batting
       this.batterIdx = 0;
       this.stumps = makeStumps();
       this.stumps.position.z = STUMPS_Z;
@@ -226,12 +228,12 @@ export function createCricket(api, { bowl = false } = {}) {
       this.newBall(2.4);
       if (bowl) {
         setHud({ mode: isTouch ? 'BOWL' : 'YOU BOWL', scoreLabel: 'RUNS', bestLabel: 'TARGET', score: 0, best: TARGET, lives: this.wickets });
-        banner(`DEFEND ${TARGET} RUNS<br><small>pick a pace, then ${isTouch ? 'tap' : 'click'} the pitch where it should land</small>`, 2800);
+        banner(`DEFEND ${TARGET} RUNS<br><small>${isTouch ? 'tap' : 'click'} the pitch to aim · pick a pace · then BOWL${isTouch ? '' : ' (space)'}</small>`, 3000);
       } else {
         setHud({ mode: isTouch ? 'CRICKET' : 'BACKYARD CRICKET', scoreLabel: 'RUNS', score: 0, best: this.best, lives: this.wickets });
         banner(`ADI TO BOWL<br><small>${isTouch ? 'tap the field to hit there' : 'click the field to hit there · or arrows + space'}</small>`, 2600);
       }
-      sfx.start();
+      say(bowl ? 'start_bowl' : 'start_bat');
     },
     exit() {
       this.bat.removeFromParent();
@@ -253,18 +255,16 @@ export function createCricket(api, { bowl = false } = {}) {
       b.rotation.set(0, Math.PI, 0);
       this.fielder.position.copy(FIELD_SPOT);
       this.fielder.rotation.set(0, Math.atan2(-FIELD_SPOT.x, -FIELD_SPOT.z), 0);
-      // the batter: Chirag bats right-handed; Adi and Siddhu bat left-handed, a mirror image of his stance
-      this.hand = bat === chirag ? 1 : -1;
+      // everyone bats right-handed (hand = -1 would mirror the stance for a left-hander)
+      this.hand = 1;
       friends.forEach(f => f.scale.setScalar(0.88));
       chirag.scale.setScalar(0.8);
-      bat.scale.x *= this.hand;
       bat.position.set(BAT_X * this.hand, 0, 0);
       bat.rotation.set(0, -0.55 * this.hand, 0); // half side-on, eyes on the bowler
-      bat.add(this.bat);
     },
     setPace(i) {
       this.pace = i;
-      document.querySelectorAll('#pace button').forEach(b => {
+      document.querySelectorAll('#pace button[data-pace]').forEach(b => {
         const on = +b.dataset.pace === i;
         b.classList.toggle('on', on);
         b.setAttribute('aria-pressed', on);
@@ -314,11 +314,9 @@ export function createCricket(api, { bowl = false } = {}) {
     /** Canvas tap / click: bat mode swings toward it, bowl mode pitches the ball there. */
     tap(ev) {
       if (!bowl) return this.swing(ev);
-      if (this.state !== 'wait' || this.armed) return;
-      this.aimMarker(ev);
-      this.arm();
+      if (!this.armed) this.aimMarker(ev); // aim only: change spot and pace freely, then BOWL
     },
-    hover(ev) { if (bowl && !this.armed && ev.pointerType === 'mouse') this.aimMarker(ev); },
+    hover(ev) { if (bowl && !this.armed && ev.pointerType === 'mouse' && ev.buttons) this.aimMarker(ev); },
     /** Bowl mode AI: how the batter plays this ball. null = leaves it; else when to swing (m early) and where. */
     aiPlan(d) {
       const line = Math.abs(d.xEnd), z = d.zb;
@@ -401,27 +399,30 @@ export function createCricket(api, { bowl = false } = {}) {
       this.state = 'hit';
       p.z = Math.max(p.z, CONTACT_Z - 0.2);
       particles.burst(p.clone(), 0xfde68a, grade === 'six' ? 22 : 10, 5);
-      audio.beep(grade === 'six' ? 1100 : grade === 'edge' ? 420 : 760, 0.09, 'square', 0.06, -300);
+      sound(grade === 'edge' ? 'edge' : 'bat', grade === 'six' ? 1 : grade === 'edge' ? 0.5 : 0.8);
     },
     settle(result) {
       if (this.state === 'done') return;
       this.state = 'done';
       this.balls += 1;
-      const ballNo = `${Math.floor((this.balls - 1) / 6)}.${((this.balls - 1) % 6) + 1}`;
       const add = { six: 6, four: 4, two: 2, one: 1, dot: 0 }[result] ?? 0;
       this.runs += add;
       setScore(this.runs, bowl ? TARGET : Math.max(this.best, this.runs));
       const out = result === 'bowled' || result === 'caught';
       const by = result === 'bowled' ? this.bowler.userData.name : this.fielder.userData.name;
+      const who = c => (c === chirag ? 'chirag' : c.userData.name.toLowerCase());
+      const need = bowl && !out ? ` (${Math.max(0, TARGET - this.runs)} needed)` : '';
+      if (out) say(`${result}_${who(result === 'bowled' ? this.bowler : this.fielder)}_${who(this.batter)}`);
+      else say(`${{ six: 'six', four: 'four', two: 'runs', one: 'runs' }[result] ?? 'dot'}_${who(this.batter)}`, need);
+      if (result === 'six') sound('cheer', 0.9);
+      else if (result === 'four' || out) sound('clap', 0.7);
       if (out) {
         this.wickets -= 1;
         setLives(this.wickets);
         if (bowl) banner(result === 'bowled' ? `BOWLED HIM!<br><small>you knock ${this.batter.userData.name}'s stumps over</small>` : `CAUGHT!<br><small>${by} takes it · ${this.batter.userData.name} is out</small>`, 1600);
         else banner(result === 'bowled' ? `BOWLED!<br><small>${by} hits the stumps</small>` : `CAUGHT!<br><small>by ${by}</small>`, 1600);
-        (bowl ? sfx.ladder : sfx.hurt)();
-      } else if (result === 'six') { banner(bowl ? `SIX!<br><small>${this.batter.userData.name} smashed that one</small>` : 'SIX! 🏏<br><small>over the fence</small>', 1400); (bowl ? sfx.hurt : sfx.win)(); }
-      else if (result === 'four') { banner('FOUR!', 1100); if (!bowl) sfx.ladder(); }
-      else toast(`${ballNo} · ${bowl ? `${this.d.name} to ${this.batter.userData.name}` : `${this.bowler.userData.name} · ${this.d.name}`} · ${add ? add + (add > 1 ? ' runs' : ' run') : 'dot ball'}${bowl ? ` · need ${Math.max(0, TARGET - this.runs)}` : ''}`);
+      } else if (result === 'six') banner(bowl ? `SIX!<br><small>${this.batter.userData.name} smashed that one</small>` : 'SIX! 🏏<br><small>over the fence</small>', 1400);
+      else if (result === 'four') banner('FOUR!', 1100);
       if (this.wickets <= 0 || this.balls >= OVERS * 6 || (bowl && this.runs >= TARGET)) { this.dead = true; this.deathT = 0; }
       this.nextT = out ? 2.2 : 1.8; // watch the ball finish, then the next delivery
     },
@@ -440,6 +441,7 @@ export function createCricket(api, { bowl = false } = {}) {
         else if (prevZ > STUMPS_Z && P.z <= STUMPS_Z && Math.abs(P.x) < 0.24 && P.y < 0.72 + BALL_R) { // hits the stumps
           this.stumps.userData.parts.forEach(s => (s.userData.v = new THREE.Vector3((Math.random() - 0.5) * 3, 3 + Math.random() * 3, -4 - Math.random() * 3)));
           particles.burst(new THREE.Vector3(0, 0.7, STUMPS_Z), 0xf1d9a7, 18, 6);
+          sound('stumps', 1);
           this.ball.visible = false;
           this.settle('bowled');
         } else if (this.t > this.d.tTotal) this.settle('dot');
@@ -484,6 +486,7 @@ export function createCricket(api, { bowl = false } = {}) {
           if (bowl) this.bowlOver();
           else {
             if (this.wickets > 0) toast(`innings over · ${this.runs} off ${OVERS} overs`, 2500);
+            say('end_bat');
             api.gameOver('cricket', this.runs);
           }
         }
@@ -580,34 +583,41 @@ export function createCricket(api, { bowl = false } = {}) {
       }
     },
     poseBatter(dt, t) {
-      const B = this.batter, u = B.userData, hand = this.hand, base = -0.55 * hand; // stance angle, mirrored for left-handers
-      if (this.dead) { (this.batterWon() ? Pose.cheer : Pose.sad)(B, t); this.bat.visible = this.batterWon(); return; }
+      // proper side-on stance: front shoulder to the bowler, knees bent, head turned down the pitch, bat
+      // grounded behind the toes; backlift as the bowler runs in, then the swing opens up toward the shot
+      const B = this.batter, u = B.userData, hand = this.hand, base = -1.3 * hand, s = Math.abs(B.scale.y);
+      if (this.dead) { (this.batterWon() ? Pose.cheer : Pose.sad)(B, t); this.bat.visible = false; return; }
       this.bat.visible = true;
       Pose.reset(B);
       Pose.blink(B, t);
-      // bat: rest on the crease → backlift during the run-up → swing through → follow-through
       this.swingT += dt;
-      let lift;
-      if (this.swingT < 0.22) lift = THREE.MathUtils.lerp(2.3, -1.5, this.swingT / 0.22);
-      else if (this.swingT < 0.7) lift = -1.5;
-      else lift = this.state === 'bowl' || this.state === 'deliver' ? 2.3 : this.state === 'wait' && this.waitT <= 0 ? 1.2 : 0.35;
-      const prev = this.bat.userData.lift ?? lift;
-      this.bat.userData.lift = this.swingT < 0.22 ? lift : prev + (lift - prev) * Math.min(1, dt * 7);
-      const L = this.bat.userData.lift;
       const swinging = this.swingT < 0.7;
-      // turn the body toward where the shot goes
-      const turn = swinging ? THREE.MathUtils.clamp(Math.atan2(Math.sin(this.swingA - base), Math.cos(this.swingA - base)), -1.6, 1.6) * 0.5 : 0;
+      let lift;
+      if (this.swingT < 0.22) lift = THREE.MathUtils.lerp(2.3, -1.6, this.swingT / 0.22);
+      else if (swinging) lift = -1.6;
+      else lift = this.state === 'bowl' || this.state === 'deliver' ? 2.3 : this.state === 'wait' && this.waitT <= 0 && this.armed ? 1.3 : null;
+      const turn = swinging ? THREE.MathUtils.clamp(Math.atan2(Math.sin(this.swingA - base), Math.cos(this.swingA - base)), -1.8, 1.8) * 0.6 : 0;
       B.rotation.y += (base + turn - B.rotation.y) * Math.min(1, dt * 10);
-      u.rig.position.y = -0.06 + Math.sin(t * 2) * 0.01; // knees bent a touch
-      u.legs[0].rotation.set(-0.15, 0, -0.18);
-      u.legs[1].rotation.set(0.15, 0, 0.18);
-      for (const [i, a] of u.arms.entries()) a.rotation.set(-0.9 - (L - 0.35) * 0.45, 0, -(i ? 1 : -1) * 0.75);
-      u.head.rotation.y = 0.45 - hand * turn * 0.5; // watching the ball (head turn is in mirrored space for lefties)
+      u.rig.position.y = -0.1 + Math.sin(t * 2) * 0.008; // knees bent
+      u.torso.rotation.x = 0.16; // leaning over the bat
+      u.legs[0].rotation.set(-0.22, 0, -0.1);
+      u.legs[1].rotation.set(0.22, 0, 0.1);
+      const raise = Math.max(0, (this.bat.userData.lift ?? 0.4) - 0.4) * 0.55;
+      u.arms[0].rotation.set(-1.15 - raise, 0, 0.7);
+      u.arms[1].rotation.set(-1.15 - raise, 0, -0.7);
+      u.head.rotation.y = 1.15 - hand * turn * 0.6; // eyes on the bowler
       B.updateMatrixWorld(true);
       u.arms[0].children[1].getWorldPosition(handL);
       u.arms[1].children[1].getWorldPosition(handR);
-      B.worldToLocal(this.bat.position.copy(handL).add(handR).multiplyScalar(0.5));
-      this.bat.rotation.set(L, 0, 0);
+      const grip = this.bat.position.copy(handL).add(handR).multiplyScalar(0.5);
+      // resting: tilt the bat back just enough for the toe to touch the ground
+      const bs = s * 1.2; // bat sized to his hands-to-ground height (chibi proportions)
+      const reach = 0.83 * bs, rest = Math.acos(THREE.MathUtils.clamp((grip.y - 0.03) / reach, -1, 1));
+      const target = lift ?? rest;
+      const prev = this.bat.userData.lift ?? target;
+      const L = (this.bat.userData.lift = this.swingT < 0.22 ? target : prev + (target - prev) * Math.min(1, dt * 7));
+      this.bat.scale.setScalar(bs);
+      this.bat.rotation.set(L, swinging ? this.swingA : 0, 0, 'YXZ'); // yaw: down the pitch, or along the shot
     },
     batterWon() { return bowl ? this.runs >= TARGET : this.wickets > 0; },
     bowlOver() {
@@ -615,7 +625,7 @@ export function createCricket(api, { bowl = false } = {}) {
       // best = most wickets, then fewest runs conceded
       const score = taken * 100 + Math.max(0, 99 - this.runs), best = store.get('best-cricketbowl');
       if (score > best) store.set('best-cricketbowl', score);
-      (won ? sfx.win : sfx.over)();
+      say(won ? 'win_bowl' : 'lose_bowl');
       $('pace').classList.add('hidden');
       api.finish({
         title: won ? `YOU DEFENDED ${TARGET}!` : 'ADI & SIDDHU CHASED IT',

@@ -86,12 +86,25 @@ const muteBtn = $('btn-mute');
 const renderMute = () => (muteBtn.textContent = audio.muted ? '🔇' : '🔊');
 renderMute();
 muteBtn.addEventListener('click', () => { audio.muted = !audio.muted; store.set('muted', audio.muted); renderMute(); });
+// fullscreen (phones especially); hidden where the browser can't do it, e.g. iPhone Safari
+const fullBtn = $('btn-full'), root = document.documentElement;
+const goFull = root.requestFullscreen?.bind(root) || root.webkitRequestFullscreen?.bind(root);
+const isFull = () => document.fullscreenElement || document.webkitFullscreenElement;
+const toggleFull = () => (isFull() ? (document.exitFullscreen || document.webkitExitFullscreen).call(document) : goFull({ navigationUI: 'hide' }))?.catch?.(() => {});
+if (!goFull) fullBtn.remove();
+else {
+  fullBtn.addEventListener('click', toggleFull);
+  const renderFull = () => (fullBtn.textContent = isFull() ? '🗗' : '⛶');
+  document.addEventListener('fullscreenchange', renderFull);
+  document.addEventListener('webkitfullscreenchange', renderFull);
+}
 
 // ------------------------------------------------------------------ keyboard
 window.addEventListener('keydown', e => {
   if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault();
   if (e.key === 'Escape') return toMenu();
   if (e.key === 'm' || e.key === 'M') return muteBtn.click();
+  if ((e.key === 'f' || e.key === 'F') && goFull) return toggleFull();
   if (e.key === 'Enter' && !ui.over.classList.contains('hidden')) return start(lastMode);
   if (mode && mode.onKey) mode.onKey(e.key, true);
 });
@@ -104,7 +117,8 @@ canvasEl.addEventListener('touchstart', e => { touch0 = e.touches[0]; }, { passi
 // cricket: tap / click the field to swing there (batting) or to pitch the ball there (bowling)
 canvasEl.addEventListener('pointerdown', e => mode?.tap?.(e));
 canvasEl.addEventListener('pointermove', e => mode?.hover?.(e));
-document.querySelectorAll('#pace button').forEach(b => b.addEventListener('click', () => mode?.setPace?.(+b.dataset.pace)));
+$('btn-bowl').addEventListener('click', () => mode?.arm?.());
+document.querySelectorAll('#pace button[data-pace]').forEach(b => b.addEventListener('click', () => mode?.setPace?.(+b.dataset.pace)));
 canvasEl.addEventListener('touchend', e => {
   if (!touch0 || mode !== modes.snake) return;
   const t = e.changedTouches[0], dx = t.clientX - touch0.clientX, dy = t.clientY - touch0.clientY;
