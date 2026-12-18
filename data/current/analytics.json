@@ -18,9 +18,9 @@
   },
   "stages": {
     "Active": 10,
-    "Maintained": 12,
-    "Archived": 35,
+    "Maintained": 11,
+    "Archived": 36,
     "Showcase": 3
   },
-  "sync_timestamp": "2026-12-18 10:16:10 UTC"
+  "sync_timestamp": "2026-12-18 17:18:14 UTC"
 }
