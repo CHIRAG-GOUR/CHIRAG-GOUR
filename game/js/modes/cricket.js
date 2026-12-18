@@ -2,10 +2,11 @@
 // over each; whoever isn't bowling fields. Two overs, three wickets.
 // Timing sets the power (on time = six, a touch off = four or a couple, way off = top edge or bowled);
 // the shot goes where you aim: click / tap the field, or hold the arrow keys (screen directions) and press space.
-// BOWL mode flips it: you bowl as Adi / Siddhu from behind the bowler, picking where each ball pitches, and
-// Chirag (AI) chases TARGET. Straight yorkers and good-length balls are hard to hit; loose ones go for six.
+// BOWL mode flips it: you are Chirag bowling right-arm at Adi then Siddhu (both bat left-handed, the other one
+// fields). You pick where each ball pitches and its pace; they chase TARGET. Straight yorkers and good-length
+// balls are hard to hit, a change of pace fools them, loose balls go for six.
 import * as THREE from 'three';
-import { scene, camera, setLights, mesh, std, toon, particles, sfx, store, isTouch, toast, banner, setHud, setScore, setLives, audio } from '../core.js';
+import { scene, camera, setLights, mesh, std, toon, particles, sfx, store, isTouch, toast, banner, setHud, setScore, setLives, audio, $ } from '../core.js';
 import { chirag, Pose, makeCharacter, CHIRAG } from '../character.js';
 import * as W from '../world.js';
 
@@ -17,8 +18,13 @@ const STUMPS_Z = -0.45;
 const CREASE_Z = 15.2;   // popping crease at the bowler's end: the no-ball line
 const GATHER_Z = CREASE_Z + 1.6; // delivery stride starts here so the front foot lands behind the line
 const RUNUP_Z = 20.5;
-const TARGET = 24;       // bowl mode: Chirag needs this many off 2 overs
-const AI_SPREAD = 3.4;   // bowl mode: how badly Chirag mistimes hard balls (tuned so good bowling wins ~60%)
+const TARGET = 20;       // bowl mode: Adi & Siddhu need this many off 2 overs, one wicket each
+const AI_SPREAD = 3.4;   // bowl mode: how badly the batters mistime hard balls (tuned so good bowling wins ~70%)
+const PACES = [ // bowl mode: your choice of pace; faster is harder to time, but loose fast balls still fly
+  { name: 'slow', v: 10.5, diff: 0.8 },
+  { name: 'medium', v: 14, diff: 1 },
+  { name: 'fast', v: 18, diff: 1.25 },
+];
 const FENCE_R = 22;
 const OVERS = 2;
 const WICKETS = 3;
@@ -32,7 +38,7 @@ const DELIVERIES = [ // where the ball pitches (z) and a name for the commentary
   { zb: [7.0, 8.6], name: 'bouncer', w: 1 },
 ];
 
-// Chirag's friends: slim, a little taller than him, both bowl left-arm
+// Chirag's friends: slim, a little taller than him, both left-handed (bowl left-arm, bat left-handed)
 const FRIENDS = [
   { name: 'ADI', P: { ...CHIRAG, skin: 0xb07a52, hair: 0x15100d, hoodie: 0x1d4ed8, hood: 0x1e3a8a, jeans: 0x1f2937, cuff: 0x111827, text: 'ADI', textStroke: '#172554' } },
   { name: 'SIDDHU', P: { ...CHIRAG, skin: 0xd8a27a, hair: 0x241a14, hoodie: 0xb91c1c, hood: 0x7f1d1d, jeans: 0x475569, cuff: 0x334155, text: 'SIDDHU', textStroke: '#450a0a' } },
@@ -149,6 +155,8 @@ function makeFriend({ name, P }) {
   u.legs.forEach(l => l.scale.set(0.8, 1.12, 0.8));
   u.arms.forEach(a => a.scale.set(0.82, 1.08, 0.82));
   c.scale.setScalar(0.8 * 1.1); // a little taller than Chirag (0.8)
+  u.bowlArm = 1; // left-arm (Chirag bowls with arms[0], his right)
+  u.runX = -0.6;
   u.tag = nameTag(name);
   c.add(u.tag);
   u.name = name;
@@ -186,11 +194,8 @@ export function createCricket(api, { bowl = false } = {}) {
       scene.fog = new THREE.Fog(0xf3d9b1, 60, 180);
       setLights({ sky: 0xfff1d6, ground: 0x3f6b35, hemiI: 1.3, sunColor: 0xfff0d0, sunI: 2.6, sunPos: [10, 16, 8], rimColor: 0xffc58a, rimI: 0.9, rimPos: [-6, 6, -10], box: 26, exposure: 1.05, bloomStrength: 0.35 });
       this.group.add(chirag, ...friends);
-      chirag.position.set(BAT_X, 0, 0);
-      chirag.rotation.set(0, -0.55, 0); // half side-on, eyes on the bowler
-      chirag.scale.setScalar(0.8);
       this.bat = makeBat();
-      chirag.add(this.bat);
+      this.batterIdx = 0;
       this.stumps = makeStumps();
       this.stumps.position.z = STUMPS_Z;
       this.group.add(this.stumps);
@@ -207,7 +212,10 @@ export function createCricket(api, { bowl = false } = {}) {
       if (bowl) { camera.fov = 36; camera.updateProjectionMatrix(); } // tighter lens down the pitch so you can aim
       this.runs = 0;
       this.best = store.get('best-cricket');
-      this.wickets = WICKETS;
+      this.maxW = bowl ? 2 : WICKETS;
+      this.wickets = this.maxW;
+      this.setPace(1);
+      $('pace').classList.toggle('hidden', !bowl);
       this.balls = 0;
       this.dead = false;
       this.overShown = false;
@@ -217,8 +225,8 @@ export function createCricket(api, { bowl = false } = {}) {
       this.setOver(0);
       this.newBall(2.4);
       if (bowl) {
-        setHud({ mode: isTouch ? 'BOWL' : 'BOWL AT CHIRAG', scoreLabel: isTouch ? 'RUNS' : 'CHIRAG', bestLabel: 'TARGET', score: 0, best: TARGET, lives: this.wickets });
-        banner(`DEFEND ${TARGET} RUNS<br><small>${isTouch ? 'tap the pitch where it should land' : 'click the pitch where it should land · or arrows + space'}</small>`, 2800);
+        setHud({ mode: isTouch ? 'BOWL' : 'YOU BOWL', scoreLabel: 'RUNS', bestLabel: 'TARGET', score: 0, best: TARGET, lives: this.wickets });
+        banner(`DEFEND ${TARGET} RUNS<br><small>pick a pace, then ${isTouch ? 'tap' : 'click'} the pitch where it should land</small>`, 2800);
       } else {
         setHud({ mode: isTouch ? 'CRICKET' : 'BACKYARD CRICKET', scoreLabel: 'RUNS', score: 0, best: this.best, lives: this.wickets });
         banner(`ADI TO BOWL<br><small>${isTouch ? 'tap the field to hit there' : 'click the field to hit there · or arrows + space'}</small>`, 2600);
@@ -229,6 +237,7 @@ export function createCricket(api, { bowl = false } = {}) {
       this.bat.removeFromParent();
       chirag.removeFromParent();
       chirag.scale.setScalar(1);
+      $('pace').classList.add('hidden');
       friends.forEach(f => f.removeFromParent());
       scene.remove(world.group, this.group);
       Object.keys(keys).forEach(k => (keys[k] = false));
@@ -237,20 +246,40 @@ export function createCricket(api, { bowl = false } = {}) {
       camera.updateProjectionMatrix();
     },
     setOver(over) {
-      this.bowler = friends[over % 2];
-      this.fielder = friends[(over + 1) % 2];
-      this.bowler.position.set(-0.6, 0, RUNUP_Z);
-      this.bowler.rotation.set(0, Math.PI, 0);
+      if (bowl) [this.bowler, this.batter, this.fielder] = [chirag, friends[this.batterIdx], friends[1 - this.batterIdx]];
+      else [this.batter, this.bowler, this.fielder] = [chirag, friends[over % 2], friends[(over + 1) % 2]];
+      const b = this.bowler, bat = this.batter;
+      b.position.set(b.userData.runX ?? 0.6, 0, RUNUP_Z);
+      b.rotation.set(0, Math.PI, 0);
       this.fielder.position.copy(FIELD_SPOT);
       this.fielder.rotation.set(0, Math.atan2(-FIELD_SPOT.x, -FIELD_SPOT.z), 0);
-      this.bowler.userData.tag.visible = !bowl; // in bowl mode the bowler is you
-      this.fielder.userData.tag.visible = true;
+      // the batter: Chirag bats right-handed; Adi and Siddhu bat left-handed, a mirror image of his stance
+      this.hand = bat === chirag ? 1 : -1;
+      friends.forEach(f => f.scale.setScalar(0.88));
+      chirag.scale.setScalar(0.8);
+      bat.scale.x *= this.hand;
+      bat.position.set(BAT_X * this.hand, 0, 0);
+      bat.rotation.set(0, -0.55 * this.hand, 0); // half side-on, eyes on the bowler
+      bat.add(this.bat);
+    },
+    setPace(i) {
+      this.pace = i;
+      document.querySelectorAll('#pace button').forEach(b => {
+        const on = +b.dataset.pace === i;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on);
+      });
     },
     newBall(wait = 1.2) {
       const over = Math.floor(this.balls / 6);
-      if (this.balls > 0 && this.balls % 6 === 0) {
+      if (bowl && this.wickets < this.maxW && this.batterIdx === 0) {
+        this.batterIdx = 1;
         this.setOver(over);
-        banner(`OVER ${over + 1}<br><small>${this.bowler.userData.name} to bowl · ${this.fielder.userData.name} in the field</small>`, 1600);
+        banner(`${this.batter.userData.name} WALKS IN<br><small>${this.fielder.userData.name} goes to field</small>`, 1600);
+      } else if (this.balls > 0 && this.balls % 6 === 0) {
+        this.setOver(over);
+        banner(bowl ? `OVER ${over + 1}<br><small>${OVERS * 6 - this.balls} balls left · ${TARGET - this.runs} to defend</small>`
+          : `OVER ${over + 1}<br><small>${this.bowler.userData.name} to bowl · ${this.fielder.userData.name} in the field</small>`, 1600);
       }
       this.armed = !bowl; // bowl mode waits for you to pick a spot
       this.marker.visible = bowl;
@@ -272,9 +301,9 @@ export function createCricket(api, { bowl = false } = {}) {
     /** Bowl mode: you picked a spot on the pitch → that's where this ball lands. */
     arm() {
       if (!bowl || this.dead || this.state !== 'wait' || this.armed) return;
-      const m = this.marker.position, over = Math.floor(this.balls / 6);
+      const m = this.marker.position, pace = PACES[this.pace];
       this.armed = true;
-      this.d = { name: lengthName(m.z), zb: m.z, tx: m.x, speed: (14 + over * 1.5) * (0.95 + Math.random() * 0.1) };
+      this.d = { name: `${pace.name} ${lengthName(m.z)}`, zb: m.z, tx: m.x, pace: this.pace, speed: pace.v * (0.97 + Math.random() * 0.06) };
       audio.beep(520, 0.06, 'triangle', 0.04, 200);
     },
     aimMarker(ev) {
@@ -290,11 +319,14 @@ export function createCricket(api, { bowl = false } = {}) {
       this.arm();
     },
     hover(ev) { if (bowl && !this.armed && ev.pointerType === 'mouse') this.aimMarker(ev); },
-    /** Bowl mode AI: how Chirag plays this ball. null = leaves it; else when to swing (m early) and where. */
+    /** Bowl mode AI: how the batter plays this ball. null = leaves it; else when to swing (m early) and where. */
     aiPlan(d) {
       const line = Math.abs(d.xEnd), z = d.zb;
       let diff = z < 1.6 ? 0.85 : z < 3.8 ? 0.35 : z < 6.5 ? 0.65 : z < 8 ? 0.45 : 0.3;
       diff *= line < 0.2 ? 1.1 : line < 0.5 ? 0.95 : 0.6;
+      diff *= PACES[d.pace].diff;
+      if (this.lastPace !== undefined && Math.abs(d.pace - this.lastPace) === 2) diff *= 1.25; // slow after fast (or back): fooled
+      this.lastPace = d.pace;
       if (line > 0.45 && Math.random() < 0.55) return null;
       const g = (Math.random() + Math.random() + Math.random() - 1.5) * 1.15; // roughly normal, sd ~0.58
       return { off: g * (0.3 + AI_SPREAD * diff), aim: (Math.random() * 2 - 1) * 2.6 };
@@ -311,6 +343,11 @@ export function createCricket(api, { bowl = false } = {}) {
       d.tb = (from.z - d.zb) / d.speed;
       d.vy0 = (BALL_R - from.y + 0.5 * G * d.tb * d.tb) / d.tb; // pitches exactly at zb
       d.tTotal = (from.z - (STUMPS_Z - 3)) / d.speed;
+      // bounce set by length: full balls hit low on the stumps, good length near the top, short ones go over;
+      // pace adds a little carry
+      const hAt = THREE.MathUtils.clamp(0.25 + 0.11 * d.zb + (d.pace === 2 ? 0.08 : d.pace === 0 ? -0.08 : 0), 0.2, 1.4);
+      const u = (d.zb - STUMPS_Z) / d.speed;
+      d.vyOut = (hAt - BALL_R + 0.5 * G * u * u) / u;
       this.t = 0;
       this.state = 'bowl';
       this.deliveryAt(0, this.ball.position);
@@ -323,7 +360,7 @@ export function createCricket(api, { bowl = false } = {}) {
       let y;
       if (t < d.tb) y = r.y + d.vy0 * t - 0.5 * G * t * t;
       else {
-        const vyOut = -(d.vy0 - G * d.tb) * 0.62, u = t - d.tb;
+        const vyOut = d.vyOut, u = t - d.tb;
         y = BALL_R + vyOut * u - 0.5 * G * u * u;
       }
       const x = z >= d.zb ? r.x + (d.tx - r.x) * ((r.z - z) / (r.z - d.zb)) : d.tx + d.drift * (d.zb - z);
@@ -379,12 +416,12 @@ export function createCricket(api, { bowl = false } = {}) {
       if (out) {
         this.wickets -= 1;
         setLives(this.wickets);
-        if (bowl) banner(result === 'bowled' ? `BOWLED HIM!<br><small>${by} knocks Chirag's stumps over</small>` : `CAUGHT!<br><small>${by} takes it</small>`, 1600);
+        if (bowl) banner(result === 'bowled' ? `BOWLED HIM!<br><small>you knock ${this.batter.userData.name}'s stumps over</small>` : `CAUGHT!<br><small>${by} takes it · ${this.batter.userData.name} is out</small>`, 1600);
         else banner(result === 'bowled' ? `BOWLED!<br><small>${by} hits the stumps</small>` : `CAUGHT!<br><small>by ${by}</small>`, 1600);
         (bowl ? sfx.ladder : sfx.hurt)();
-      } else if (result === 'six') { banner(bowl ? 'SIX!<br><small>Chirag smashed that one</small>' : 'SIX! 🏏<br><small>over the fence</small>', 1400); (bowl ? sfx.hurt : sfx.win)(); }
+      } else if (result === 'six') { banner(bowl ? `SIX!<br><small>${this.batter.userData.name} smashed that one</small>` : 'SIX! 🏏<br><small>over the fence</small>', 1400); (bowl ? sfx.hurt : sfx.win)(); }
       else if (result === 'four') { banner('FOUR!', 1100); if (!bowl) sfx.ladder(); }
-      else toast(`${ballNo} · ${this.bowler.userData.name} · ${this.d.name} · ${add ? add + (add > 1 ? ' runs' : ' run') : 'dot ball'}${bowl ? ` · need ${Math.max(0, TARGET - this.runs)}` : ''}`);
+      else toast(`${ballNo} · ${bowl ? `${this.d.name} to ${this.batter.userData.name}` : `${this.bowler.userData.name} · ${this.d.name}`} · ${add ? add + (add > 1 ? ' runs' : ' run') : 'dot ball'}${bowl ? ` · need ${Math.max(0, TARGET - this.runs)}` : ''}`);
       if (this.wickets <= 0 || this.balls >= OVERS * 6 || (bowl && this.runs >= TARGET)) { this.dead = true; this.deathT = 0; }
       this.nextT = out ? 2.2 : 1.8; // watch the ball finish, then the next delivery
     },
@@ -497,20 +534,21 @@ export function createCricket(api, { bowl = false } = {}) {
         Pose.blink(b, t);
         u.rig.rotation.x = 0.25 * k;
         u.legs[0].rotation.x = -0.6; u.legs[1].rotation.x = 0.5;
-        u.arms[1].rotation.set(-0.3 - k * 3.6, 0, 0.15); // bowling arm (his left)
-        u.arms[0].rotation.set(-1.8 + k * 2.2, 0, -0.3);
+        const a = u.bowlArm ?? 0, sg = a ? 1 : -1; // friends bowl left-arm, Chirag right-arm
+        u.arms[a].rotation.set(-0.3 - k * 3.6, 0, 0.15 * sg);
+        u.arms[1 - a].rotation.set(-1.8 + k * 2.2, 0, -0.3 * sg);
         b.position.z -= 2.5 * dt;
         if (k >= 1) {
           b.updateMatrixWorld(true);
-          u.arms[1].children[1].getWorldPosition(V);
+          u.arms[u.bowlArm ?? 0].children[1].getWorldPosition(V);
           this.release(V);
         }
         return;
       }
       // follow-through, then stand and watch
       if (this.state === 'bowl' && this.t < 0.6) { b.position.z -= 3 * dt * (1 - this.t / 0.6); Pose.run(b, t, 9); }
-      else if (this.state === 'done' && this.hit === null && this.wickets < WICKETS && this.waitT === undefined) Pose.idle(b, t);
-      else (this.dead && !this.chiragWon() ? Pose.cheer : Pose.idle)(b, t);
+      else if (this.state === 'done' && this.hit === null && this.wickets < this.maxW && this.waitT === undefined) Pose.idle(b, t);
+      else (this.dead && !this.batterWon() ? Pose.cheer : Pose.idle)(b, t);
     },
     updateFielder(dt, t) {
       const f = this.fielder, h = this.hit, P = this.ball.position;
@@ -538,15 +576,15 @@ export function createCricket(api, { bowl = false } = {}) {
       if (home) Pose.run(f, t, 7);
       else {
         f.rotation.y = Math.atan2(-FIELD_SPOT.x, -FIELD_SPOT.z);
-        (this.dead && !this.chiragWon() ? Pose.cheer : Pose.idle)(f, t);
+        (this.dead && !this.batterWon() ? Pose.cheer : Pose.idle)(f, t);
       }
     },
     poseBatter(dt, t) {
-      const u = chirag.userData;
-      if (this.dead) { (this.chiragWon() ? Pose.cheer : Pose.sad)(chirag, t); this.bat.visible = this.wickets > 0; return; }
+      const B = this.batter, u = B.userData, hand = this.hand, base = -0.55 * hand; // stance angle, mirrored for left-handers
+      if (this.dead) { (this.batterWon() ? Pose.cheer : Pose.sad)(B, t); this.bat.visible = this.batterWon(); return; }
       this.bat.visible = true;
-      Pose.reset(chirag);
-      Pose.blink(chirag, t);
+      Pose.reset(B);
+      Pose.blink(B, t);
       // bat: rest on the crease → backlift during the run-up → swing through → follow-through
       this.swingT += dt;
       let lift;
@@ -557,31 +595,32 @@ export function createCricket(api, { bowl = false } = {}) {
       this.bat.userData.lift = this.swingT < 0.22 ? lift : prev + (lift - prev) * Math.min(1, dt * 7);
       const L = this.bat.userData.lift;
       const swinging = this.swingT < 0.7;
-      // turn the body toward where the shot goes (stance faces -0.55 rad)
-      const turn = swinging ? THREE.MathUtils.clamp(Math.atan2(Math.sin(this.swingA + 0.55), Math.cos(this.swingA + 0.55)), -1.6, 1.6) * 0.5 : 0;
-      chirag.rotation.y += (-0.55 + turn - chirag.rotation.y) * Math.min(1, dt * 10);
+      // turn the body toward where the shot goes
+      const turn = swinging ? THREE.MathUtils.clamp(Math.atan2(Math.sin(this.swingA - base), Math.cos(this.swingA - base)), -1.6, 1.6) * 0.5 : 0;
+      B.rotation.y += (base + turn - B.rotation.y) * Math.min(1, dt * 10);
       u.rig.position.y = -0.06 + Math.sin(t * 2) * 0.01; // knees bent a touch
       u.legs[0].rotation.set(-0.15, 0, -0.18);
       u.legs[1].rotation.set(0.15, 0, 0.18);
       for (const [i, a] of u.arms.entries()) a.rotation.set(-0.9 - (L - 0.35) * 0.45, 0, -(i ? 1 : -1) * 0.75);
-      u.head.rotation.y = 0.45 - turn * 0.5; // watching the ball
-      chirag.updateMatrixWorld(true);
+      u.head.rotation.y = 0.45 - hand * turn * 0.5; // watching the ball (head turn is in mirrored space for lefties)
+      B.updateMatrixWorld(true);
       u.arms[0].children[1].getWorldPosition(handL);
       u.arms[1].children[1].getWorldPosition(handR);
-      chirag.worldToLocal(this.bat.position.copy(handL).add(handR).multiplyScalar(0.5));
+      B.worldToLocal(this.bat.position.copy(handL).add(handR).multiplyScalar(0.5));
       this.bat.rotation.set(L, 0, 0);
     },
-    chiragWon() { return bowl ? this.runs >= TARGET : this.wickets > 0; },
+    batterWon() { return bowl ? this.runs >= TARGET : this.wickets > 0; },
     bowlOver() {
-      const taken = WICKETS - this.wickets, won = this.runs < TARGET;
+      const taken = this.maxW - this.wickets, won = this.runs < TARGET;
       // best = most wickets, then fewest runs conceded
       const score = taken * 100 + Math.max(0, 99 - this.runs), best = store.get('best-cricketbowl');
       if (score > best) store.set('best-cricketbowl', score);
       (won ? sfx.win : sfx.over)();
+      $('pace').classList.add('hidden');
       api.finish({
-        title: won ? `YOU DEFENDED ${TARGET}!` : 'CHIRAG CHASED IT',
+        title: won ? `YOU DEFENDED ${TARGET}!` : 'ADI & SIDDHU CHASED IT',
         big: `${taken} WKT${taken === 1 ? '' : 'S'} · ${this.runs} RUNS`,
-        sub: score > best ? 'new best spell!' : won ? 'Adi & Siddhu are proud of you.' : 'bowl straighter, fuller: yorkers on the stumps',
+        sub: score > best ? 'new best spell!' : won ? 'hehe, they owe you a treat.' : 'bowl straighter and fuller, and mix up the pace',
       });
     },
     onKey(k, down) {
@@ -590,6 +629,7 @@ export function createCricket(api, { bowl = false } = {}) {
         const m = this.marker.position, step = { ArrowLeft: [-0.15, 0], ArrowRight: [0.15, 0], ArrowUp: [0, -0.4], ArrowDown: [0, 0.4] }[k];
         if (step) m.set(THREE.MathUtils.clamp(m.x + step[0], -1.1, 1.1), 0.04, THREE.MathUtils.clamp(m.z + step[1], 0.4, 9.5));
         if (k === ' ') this.arm();
+        if (['1', '2', '3'].includes(k)) this.setPace(+k - 1);
         return;
       }
       if (['ArrowUp', 'w', 'W'].includes(k)) keys.up = down;

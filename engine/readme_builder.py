@@ -102,7 +102,7 @@ class ReadmeBuilder:
             _link(f"{GAME_URL}?mode=snake", f'<img src="{_badge("🐍 SNAKE", "RIDE", "39D353")}" alt="Play Snake Ride"/>'),
             _link(f"{GAME_URL}?mode=space", f'<img src="{_badge("🚀 SPACE", "DEFENDER", "38BDF8")}" alt="Play Space Defender"/>'),
             _link(f"{GAME_URL}?mode=cricket", f'<img src="{_badge("🏏 BACKYARD", "CRICKET", "FBBF24")}" alt="Play Backyard Cricket"/>'),
-            _link(f"{GAME_URL}?mode=cricketbowl", f'<img src="{_badge("🎯 BOWL AT", "CHIRAG", "EF4444")}" alt="Bowl at Chirag: defend 24 off 2 overs"/>'),
+            _link(f"{GAME_URL}?mode=cricketbowl", f'<img src="{_badge("🎯 YOU BOWL", "VS ADI & SIDDHU", "EF4444")}" alt="You bowl to Adi and Siddhu: defend 20 off 2 overs"/>'),
             _link(f"{GAME_URL}?mode=ladders", f'<img src="{_badge("🎲 SNAKES", "& LADDERS VS ME", "F472B6")}" alt="Play Snakes and Ladders against Chirag"/>'),
         ])
 

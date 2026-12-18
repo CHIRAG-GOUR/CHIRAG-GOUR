@@ -104,6 +104,7 @@ canvasEl.addEventListener('touchstart', e => { touch0 = e.touches[0]; }, { passi
 // cricket: tap / click the field to swing there (batting) or to pitch the ball there (bowling)
 canvasEl.addEventListener('pointerdown', e => mode?.tap?.(e));
 canvasEl.addEventListener('pointermove', e => mode?.hover?.(e));
+document.querySelectorAll('#pace button').forEach(b => b.addEventListener('click', () => mode?.setPace?.(+b.dataset.pace)));
 canvasEl.addEventListener('touchend', e => {
   if (!touch0 || mode !== modes.snake) return;
   const t = e.changedTouches[0], dx = t.clientX - touch0.clientX, dy = t.clientY - touch0.clientY;

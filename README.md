@@ -136,7 +136,7 @@
 &nbsp;
 <a href="https://chirag-gour.github.io/CHIRAG-GOUR/?mode=cricket"><img src="https://img.shields.io/badge/🏏_BACKYARD-CRICKET-FBBF24?style=for-the-badge&labelColor=161B22" alt="Play Backyard Cricket"/></a>
 &nbsp;
-<a href="https://chirag-gour.github.io/CHIRAG-GOUR/?mode=cricketbowl"><img src="https://img.shields.io/badge/🎯_BOWL_AT-CHIRAG-EF4444?style=for-the-badge&labelColor=161B22" alt="Bowl at Chirag: defend 24 off 2 overs"/></a>
+<a href="https://chirag-gour.github.io/CHIRAG-GOUR/?mode=cricketbowl"><img src="https://img.shields.io/badge/🎯_YOU_BOWL-VS_ADI_&_SIDDHU-EF4444?style=for-the-badge&labelColor=161B22" alt="You bowl to Adi and Siddhu: defend 20 off 2 overs"/></a>
 &nbsp;
 <a href="https://chirag-gour.github.io/CHIRAG-GOUR/?mode=ladders"><img src="https://img.shields.io/badge/🎲_SNAKES-&_LADDERS_VS_ME-F472B6?style=for-the-badge&labelColor=161B22" alt="Play Snakes and Ladders against Chirag"/></a>
 
