@@ -55,18 +55,25 @@
         <button class="mode" data-mode="cricket">
           <span class="mode-icon">🏏</span>
           <span class="mode-name">BACKYARD CRICKET</span>
-          <span class="mode-desc">Adi &amp; Siddhu bowl left-arm · 2 overs · hit it anywhere</span>
-          <span class="mode-best">BEST <b id="best-cricket">0</b> RUNS</span>
-        </button>
-        <button class="mode" data-mode="cricketbowl">
-          <span class="mode-icon">🎯</span>
-          <span class="mode-name">YOU BOWL</span>
-          <span class="mode-desc">bowl to Adi &amp; Siddhu · pick the spot &amp; the pace · defend 20 off 2 overs</span>
-          <span class="mode-best">BEST <b id="best-cricketbowl">–</b></span>
+          <span class="mode-desc">me vs Adi &amp; Siddhu · 2 overs · bat or bowl, your call</span>
+          <span class="mode-best">BAT <b id="best-cricket">0</b> RUNS · BOWL <b id="best-cricketbowl">–</b></span>
         </button>
       </div>
       <p class="controls">⌨ arrows / WASD · space swing · ESC menu · M mute &nbsp;|&nbsp; 📱 swipe / tap / on-screen pad</p>
       <p class="links"><a href="https://github.com/CHIRAG-GOUR" target="_blank" rel="noopener">◀ back to my GitHub</a></p>
+    </div>
+  </section>
+
+  <!-- Cricket: bat or bowl -->
+  <section id="pick" class="overlay hidden">
+    <div class="panel small">
+      <h2>🏏 BAT OR BOWL?</h2>
+      <div class="row">
+        <button class="btn primary" data-start="cricket">🏏 BAT</button>
+        <button class="btn primary" data-start="cricketbowl">🎯 BOWL</button>
+      </div>
+      <p class="sub">BAT: Adi &amp; Siddhu bowl left-arm, hit it anywhere<br>BOWL: pick the spot &amp; pace, defend 20</p>
+      <div class="row"><button id="btn-pick-back" class="btn">☰ MENU</button></div>
     </div>
   </section>
 

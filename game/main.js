@@ -33,6 +33,7 @@ function start(name) {
   lastMode = name;
   audio.ensure();
   ui.menu.classList.add('hidden');
+  $('pick').classList.add('hidden');
   setMode(name);
 }
 
@@ -40,6 +41,7 @@ function toMenu() {
   setMode('title');
   ui.hud.classList.add('hidden');
   ui.menu.classList.remove('hidden');
+  $('pick').classList.add('hidden');
   refreshBests();
 }
 
@@ -77,7 +79,11 @@ function gameOver(name, score) {
 function finish(opts) { showOver(opts); }
 
 // ------------------------------------------------------------------ buttons
-document.querySelectorAll('.mode').forEach(b => b.addEventListener('click', () => start(b.dataset.mode)));
+// cricket is one game: its card asks bat or bowl first
+const pickCricket = () => { audio.ensure(); $('pick').classList.remove('hidden'); };
+document.querySelectorAll('.mode').forEach(b => b.addEventListener('click', () => (b.dataset.mode === 'cricket' ? pickCricket() : start(b.dataset.mode))));
+document.querySelectorAll('#pick [data-start]').forEach(b => b.addEventListener('click', () => start(b.dataset.start)));
+$('btn-pick-back').addEventListener('click', toMenu);
 $('btn-retry').addEventListener('click', () => start(lastMode));
 $('btn-menu').addEventListener('click', toMenu);
 $('btn-pause').addEventListener('click', toMenu);
@@ -140,7 +146,8 @@ window.addEventListener('resize', resize);
 resize();
 
 const deepLink = new URLSearchParams(location.search).get('mode');
-if (modes[deepLink] && deepLink !== 'title') start(deepLink);
+if (deepLink === 'cricket') { toMenu(); pickCricket(); }
+else if (modes[deepLink] && deepLink !== 'title') start(deepLink);
 else toMenu();
 
 let booted = false;
