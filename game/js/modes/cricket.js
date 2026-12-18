@@ -414,8 +414,11 @@ export function createCricket(api, { bowl = false } = {}) {
       const need = bowl && !out ? ` (${Math.max(0, TARGET - this.runs)} needed)` : '';
       if (out) say(`${result}_${who(result === 'bowled' ? this.bowler : this.fielder)}_${who(this.batter)}`);
       else say(`${{ six: 'six', four: 'four', two: 'runs', one: 'runs' }[result] ?? 'dot'}_${who(this.batter)}`, need);
-      if (result === 'six') sound('cheer', 0.9);
-      else if (result === 'four' || out) sound('clap', 0.7);
+      // real crowd: cheer + "wow" for a six, applause for a four; a wicket gets "aww" when you're batting,
+      // "wow" + applause when you're bowling
+      if (result === 'six') { sound('cheer', 0.9); sound('wow', 0.8); }
+      else if (result === 'four') sound('clap', 0.7);
+      else if (out) { if (bowl) { sound('wow', 0.8); sound('clap', 0.6); } else sound('aww', 0.8); }
       if (out) {
         this.wickets -= 1;
         setLives(this.wickets);

@@ -30,13 +30,14 @@ export const LINES = {
   lose_bowl: 'Adi and Siddhu chase it down! Great batting.',
 };
 
+const VOICE = false; // turn on once audio/commentary/*.mp3 exist (tools/make_commentary.mjs needs HyperFrames Pro)
 const clips = {};
 /** Caption + voice for one line. `extra` is appended to the caption only (e.g. the runs still needed). */
 export function say(key, extra = '') {
   const text = LINES[key];
   if (!text) return;
   toast(`🎙️ ${text}${extra}`, 2800);
-  if (audio.muted) return;
+  if (!VOICE || audio.muted) return;
   const a = (clips[key] ||= new Audio(`audio/commentary/${key}.mp3`));
   a.currentTime = 0;
   a.volume = 1;
