@@ -775,7 +775,7 @@ def generate_end_credits(all_projects, featured_projects, players):
         + hero.front(W - 92, H - 70, 3.2)
         + "</g>"
         f'<rect x="{W - 190}" y="{H - 66}" width="92" height="24" rx="12" fill="{C["panel"]}" stroke="{C["line"]}"/>'
-        f'<text x="{W - 144}" y="{H - 50}" text-anchor="middle" fill="{C["text"]}" font-family="{MONO}" font-size="10" font-weight="700">gg, thanks!</text>'
+        f'<text x="{W - 144}" y="{H - 50}" text-anchor="middle" fill="{C["text"]}" font-family="{MONO}" font-size="10" font-weight="700">hehe, thanks!</text>'
         f'<text x="24" y="28" fill="{C["muted"]}" font-family="{MONO}" font-size="10" letter-spacing="2">END CREDITS</text>'
         f'<text x="{W - 24}" y="28" text-anchor="end" fill="{C["muted"]}" font-family="{MONO}" font-size="10" letter-spacing="2">'
         f'<tspan fill="{C["red"]}">●</tspan> REC</text>'

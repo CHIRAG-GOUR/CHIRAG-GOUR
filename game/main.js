@@ -5,6 +5,7 @@ import { createTitle } from './js/modes/title.js';
 import { createSnake } from './js/modes/snake.js';
 import { createSpace } from './js/modes/space.js';
 import { createLadders } from './js/modes/ladders.js';
+import { createCricket } from './js/modes/cricket.js';
 
 const api = { gameOver, finish };
 const modes = {
@@ -12,8 +13,10 @@ const modes = {
   snake: createSnake(api),
   space: createSpace(api),
   ladders: createLadders(api),
+  cricket: createCricket(api),
 };
 let mode = null;
+if (location.hostname === 'localhost') window.__modes = modes; // local playtesting only
 let lastMode = 'snake';
 
 function setMode(name) {
@@ -42,6 +45,7 @@ function toMenu() {
 function refreshBests() {
   $('best-snake').textContent = store.get('best-snake');
   $('best-space').textContent = store.get('best-space');
+  $('best-cricket').textContent = store.get('best-cricket');
   const rec = store.get('ladders-record', { chirag: 0, you: 0 });
   $('best-ladders').textContent = `CHIRAG ${rec.chirag} – ${rec.you} YOU`;
 }
@@ -94,6 +98,8 @@ window.addEventListener('keyup', e => { if (mode && mode.onKey) mode.onKey(e.key
 let touch0 = null;
 const canvasEl = $('c');
 canvasEl.addEventListener('touchstart', e => { touch0 = e.touches[0]; }, { passive: true });
+// cricket: tap / click anywhere on the field to swing
+canvasEl.addEventListener('pointerdown', e => { if (mode === modes.cricket) modes.cricket.swing(e); });
 canvasEl.addEventListener('touchend', e => {
   if (!touch0 || mode !== modes.snake) return;
   const t = e.changedTouches[0], dx = t.clientX - touch0.clientX, dy = t.clientY - touch0.clientY;

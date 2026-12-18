@@ -3,11 +3,7 @@
 <a name="top"></a>
 
 <!-- ═════════════ TITLE SCREEN ═════════════ -->
-<img src="assets/generated/identity-header.svg" alt="Chirag Gour — Software Engineer · SDE-1 · Full-Stack Engineer · Product Associate · Product Builder" width="100%"/>
-
-<br/><br/>
-
-<a href="https://chirag-world.vercel.app"><img src="assets/generated/world-portfolio.svg" alt="Chirag's World — my portfolio as a 3D city you can walk, drive and ride through. Click to enter" width="100%"/></a>
+<img src="assets/generated/identity-header.svg" alt="Chirag Gour — Software Engineer · Software Developer 1 (SDE 1) · Full-Stack Engineer · Associate Product Manager · Product Associate · 3D Web Developer" width="100%"/>
 
 <br/><br/>
 
@@ -22,6 +18,10 @@
 <a href="#scores"><img src="assets/generated/game/menu-4.svg" alt="04 Scores" width="15.6%"/></a>
 <a href="#arcade"><img src="assets/generated/game/menu-5.svg" alt="05 Arcade" width="15.6%"/></a>
 <a href="#continue"><img src="assets/generated/game/menu-6.svg" alt="06 Coin" width="15.6%"/></a>
+
+<br/><br/>
+
+<a href="https://chirag-world.vercel.app"><img src="assets/generated/world-portfolio.svg" alt="Chirag's World — my portfolio as a 3D city you can walk, drive and ride through. Click to enter" width="100%"/></a>
 
 <br/><br/>
 
@@ -133,6 +133,8 @@
 <a href="https://chirag-gour.github.io/CHIRAG-GOUR/?mode=snake"><img src="https://img.shields.io/badge/🐍_SNAKE-RIDE-39D353?style=for-the-badge&labelColor=161B22" alt="Play Snake Ride"/></a>
 &nbsp;
 <a href="https://chirag-gour.github.io/CHIRAG-GOUR/?mode=space"><img src="https://img.shields.io/badge/🚀_SPACE-DEFENDER-38BDF8?style=for-the-badge&labelColor=161B22" alt="Play Space Defender"/></a>
+&nbsp;
+<a href="https://chirag-gour.github.io/CHIRAG-GOUR/?mode=cricket"><img src="https://img.shields.io/badge/🏏_BACKYARD-CRICKET-FBBF24?style=for-the-badge&labelColor=161B22" alt="Play Backyard Cricket"/></a>
 &nbsp;
 <a href="https://chirag-gour.github.io/CHIRAG-GOUR/?mode=ladders"><img src="https://img.shields.io/badge/🎲_SNAKES-&_LADDERS_VS_ME-F472B6?style=for-the-badge&labelColor=161B22" alt="Play Snakes and Ladders against Chirag"/></a>
 

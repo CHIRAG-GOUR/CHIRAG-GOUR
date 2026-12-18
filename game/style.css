@@ -38,7 +38,7 @@ h1 span { color: var(--yellow); }
 h2 { margin: 0 0 8px; font-family: var(--pixel); font-size: 20px; color: var(--yellow); }
 .sub { color: var(--muted); margin: 8px 0 16px; font-size: 13px; }
 .big { font-family: var(--pixel); font-size: 40px; color: var(--green); margin: 10px 0; }
-.modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.modes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 .mode { display: grid; gap: 6px; justify-items: start; text-align: left; padding: 14px 16px; border-radius: 14px; background: #0d1117; border: 2px solid var(--line); transition: transform .12s, border-color .12s; }
 .mode:hover, .mode:focus-visible { transform: translateY(-3px); border-color: var(--olive); outline: none; }
 .mode-icon { font-size: 26px; }

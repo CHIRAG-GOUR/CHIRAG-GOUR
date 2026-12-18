@@ -12,15 +12,87 @@ from typing import Dict, Any
 # SVG/CSS equivalent of a typewriter animation: a stepped clip reveals each role letter by letter).
 ROLES = [
     ("Software Engineer", "#38BDF8"),
-    ("SDE - 1", "#34D399"),
+    ("Software Developer - 1 (SDE 1)", "#34D399"),
     ("Full-Stack Engineer", "#C084FC"),
-    ("Product Associate (Full-Stack Engineering)", "#FBBF24"),
-    ("Product Builder", "#F472B6"),
-    ("Computer Science Engineer", "#38BDF8"),
+    ("Associate Product Manager", "#FBBF24"),
+    ("Product Associate", "#F472B6"),
+    ("3D Web Developer", "#38BDF8"),
+    ("Computer Science Engineer", "#34D399"),
 ]
 ROLE_SLOT = 3.6   # seconds per role: type, hold, erase
 ROLE_FONT = 19
 ROLE_CHAR = ROLE_FONT * 0.6  # monospace advance
+
+
+def chibi_hello(x: int, y: int) -> str:
+    """SVG fragment: little Chirag (olive hoodie, jeans, white sneakers) waving 'Hello, People!', and every few
+    seconds going shy, both hands over a smile. SMIL only, so it animates inside GitHub's <img>."""
+    cyc = 'dur="9s" repeatCount="indefinite"'
+    wave = f'<animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.68;0.7;0.96;1" {cyc}/>'
+    shy = f'<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.68;0.7;0.96;1" {cyc}/>'
+    olive, jeans, skin, hair = "#6B7A2E", "#3E6FB0", "#D69E74", "#2A1F1A"
+    return f"""
+  <!-- little me: waves hello, then gets shy -->
+  <g transform="translate({x}, {y})">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0 0;0 -2;0 0" dur="1.2s" repeatCount="indefinite"/>
+      <!-- speech bubble -->
+      <g font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="800" text-anchor="middle">
+        <rect x="-212" y="10" width="160" height="32" rx="12" fill="#161B22" stroke="#30363D" stroke-width="1.5"/>
+        <path d="M-53 22 L-38 30 L-53 33 Z" fill="#161B22" stroke="#30363D" stroke-width="1.5" stroke-linejoin="round"/>
+        <rect x="-55" y="23" width="4" height="9" fill="#161B22"/>
+        <text x="-132" y="31" fill="#E2E8F0">Hello, People!{wave}</text>
+        <text x="-132" y="31" fill="#F9A8D4" opacity="0">hehe... hi :)){shy}</text>
+      </g>
+      <!-- legs + sneakers -->
+      <rect x="-15" y="104" width="13" height="22" rx="4" fill="{jeans}"/>
+      <rect x="2" y="104" width="13" height="22" rx="4" fill="{jeans}"/>
+      <ellipse cx="-9" cy="128" rx="10" ry="5.5" fill="#F8FAFC"/>
+      <ellipse cx="9" cy="128" rx="10" ry="5.5" fill="#F8FAFC"/>
+      <!-- hoodie -->
+      <rect x="-24" y="70" width="48" height="40" rx="14" fill="{olive}"/>
+      <rect x="-13" y="92" width="26" height="11" rx="5" fill="#5A6826"/>
+      <path d="M-6 74 L-7 86 M6 74 L7 86" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round"/>
+      <!-- waving arms -->
+      <g>{wave}
+        <path d="M-21 78 Q-30 92 -28 104" stroke="{olive}" stroke-width="11" stroke-linecap="round" fill="none"/>
+        <circle cx="-28" cy="106" r="6.5" fill="{skin}"/>
+        <g>
+          <animateTransform attributeName="transform" type="rotate" values="-12 21 78;22 21 78;-12 21 78" dur="0.7s" repeatCount="indefinite"/>
+          <path d="M21 78 Q34 66 38 50" stroke="{olive}" stroke-width="11" stroke-linecap="round" fill="none"/>
+          <circle cx="39" cy="46" r="7" fill="{skin}"/>
+        </g>
+      </g>
+      <!-- head -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="0 0 60;0 0 60;-7 0 60;-7 0 60;0 0 60" keyTimes="0;0.68;0.72;0.94;1" {cyc}/>
+        <circle cx="-31" cy="42" r="6" fill="{skin}"/>
+        <circle cx="31" cy="42" r="6" fill="{skin}"/>
+        <circle cx="0" cy="38" r="31" fill="{skin}"/>
+        <path d="M-33 40 C-35 -8 35 -8 33 40 C28 26 16 20 6 28 C0 20 -14 22 -20 30 C-25 26 -30 32 -32 40 Z" fill="{hair}"/>
+        <path d="M2 8 C0 -2 10 -4 9 4" stroke="{hair}" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <ellipse cx="-19" cy="50" rx="6" ry="3.5" fill="#F472B6" opacity="0.45">
+          <animate attributeName="opacity" values="0.45;0.45;0.95;0.95;0.45" keyTimes="0;0.68;0.7;0.96;1" {cyc}/></ellipse>
+        <ellipse cx="19" cy="50" rx="6" ry="3.5" fill="#F472B6" opacity="0.45">
+          <animate attributeName="opacity" values="0.45;0.45;0.95;0.95;0.45" keyTimes="0;0.68;0.7;0.96;1" {cyc}/></ellipse>
+        <g fill="#1A1410">{wave}
+          <ellipse cx="-11" cy="41" rx="3.6" ry="4.6"><animate attributeName="ry" values="4.6;4.6;0.6;4.6" keyTimes="0;0.9;0.95;1" dur="3.2s" repeatCount="indefinite"/></ellipse>
+          <ellipse cx="11" cy="41" rx="3.6" ry="4.6"><animate attributeName="ry" values="4.6;4.6;0.6;4.6" keyTimes="0;0.9;0.95;1" dur="3.2s" repeatCount="indefinite"/></ellipse>
+          <path d="M-6 53 Q0 59 6 53" stroke="#7A3B2E" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        </g>
+        <g opacity="0">{shy}
+          <path d="M-15 42 Q-11 37 -7 42 M7 42 Q11 37 15 42" stroke="#1A1410" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        </g>
+      </g>
+      <!-- shy: both hands over the smile -->
+      <g opacity="0">{shy}
+        <path d="M-21 78 Q-22 64 -8 56" stroke="{olive}" stroke-width="11" stroke-linecap="round" fill="none"/>
+        <path d="M21 78 Q22 64 8 56" stroke="{olive}" stroke-width="11" stroke-linecap="round" fill="none"/>
+        <circle cx="-6" cy="54" r="7" fill="{skin}" stroke="#B9825C" stroke-width="1"/>
+        <circle cx="6" cy="54" r="7" fill="{skin}" stroke="#B9825C" stroke-width="1"/>
+      </g>
+    </g>
+  </g>"""
 
 
 def roles_typewriter(x: int, y: int) -> str:
@@ -126,6 +198,7 @@ class SVGGenerator:
   </g>
 
 {roles_typewriter(0, 103)}
+{chibi_hello(800, 12)}
 
   <!-- Dope Tagline -->
   <text x="0" y="132" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="500">
