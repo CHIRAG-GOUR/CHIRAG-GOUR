@@ -1,5 +1,5 @@
 // Backyard cricket commentary: every line names the players. Text always shows as a caption; the voice clip
-// (audio/commentary/<key>.mp3, made with HeyGen TTS by tools/make_commentary.mjs) plays when it exists.
+// (audio/commentary/<key>.mp3, ElevenLabs "Daniel", made by tools/make_commentary.mjs) plays with it.
 import { audio, toast } from './core.js';
 
 export const LINES = {
@@ -30,18 +30,19 @@ export const LINES = {
   lose_bowl: 'Adi and Siddhu chase it down! Great batting.',
 };
 
-const VOICE = false; // turn on once audio/commentary/*.mp3 exist (tools/make_commentary.mjs needs HyperFrames Pro)
 const clips = {};
+let current = null;
 /** Caption + voice for one line. `extra` is appended to the caption only (e.g. the runs still needed). */
 export function say(key, extra = '') {
   const text = LINES[key];
   if (!text) return;
   toast(`🎙️ ${text}${extra}`, 2800);
-  if (!VOICE || audio.muted) return;
-  const a = (clips[key] ||= new Audio(`audio/commentary/${key}.mp3`));
+  if (audio.muted) return;
+  current?.pause(); // a new call cuts the last one off rather than talking over it
+  const a = (current = clips[key] ||= new Audio(`audio/commentary/${key}.mp3`));
   a.currentTime = 0;
   a.volume = 1;
-  a.play().catch(() => {}); // clip not generated yet, or autoplay blocked: the caption still shows
+  a.play().catch(() => {}); // autoplay blocked before the first tap: the caption still shows
 }
 
 const sfxClips = {};

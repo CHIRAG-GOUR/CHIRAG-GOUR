@@ -11,4 +11,4 @@ All sound effects are CC0 (public domain) from Freesound via Openverse; no credi
 - 5e94b388_Wow_-_Vocal_Expression_Group_2.mp3,'Wow' - Vocal Expression (Group 2),AO-SoundPawz,cc0 1.0,https://freesound.org/people/AO-SoundPawz/sounds/475064,"""'Wow' - Vocal Expression (Group 2)"" by AO-SoundPawz is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/."
 - b8be4844_aww.wav.mp3,aww.wav,phmiller42,cc0 1.0,https://freesound.org/people/phmiller42/sounds/124996,"""aww.wav"" by phmiller42 is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/."
 
-Commentary: on-screen captions for now (tools/make_commentary.mjs can voice them with a HeyGen voice on HyperFrames Pro).
+Commentary voice: ElevenLabs premade voice "Daniel" (tools/make_commentary.mjs), same lines as the captions.
