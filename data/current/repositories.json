@@ -1,8 +1,8 @@
 {
   "total_source_repos": 83,
   "categories": {
+    "Modern Reactive Web": 26,
     "Mobile Architecture": 1,
-    "Modern Reactive Web": 24,
     "Foundation & Systems": 8,
     "EdTech & Serious Games": 16,
     "Creative Full-Stack": 1,
@@ -12,7 +12,7 @@
     "Simulation & Fast AI": 1
   },
   "stages": {
-    "Active": 10,
+    "Active": 12,
     "Maintained": 11,
     "Archived": 36,
     "Showcase": 3
@@ -135,7 +135,7 @@
       "forks": 0,
       "stage": "Actively Developing",
       "stage_badge": "Active",
-      "days_since_push": 0,
+      "days_since_push": 1,
       "pushed_at": "2026-12-19T11:49:04Z",
       "featured": true,
       "complexity_tier": "High"
@@ -184,7 +184,7 @@
       "forks": 0,
       "stage": "Showcase / Simulation",
       "stage_badge": "Showcase",
-      "days_since_push": 247,
+      "days_since_push": 248,
       "pushed_at": "2026-04-16T11:01:16Z",
       "featured": true,
       "complexity_tier": "Showcase"
@@ -216,6 +216,46 @@
     }
   ],
   "all_projects": [
+    {
+      "name": "northstar",
+      "title": "northstar",
+      "category": "Modern Reactive Web",
+      "description": "NorthStar: an operations intelligence platform. Find direction in your data.",
+      "html_url": "https://github.com/CHIRAG-GOUR/northstar",
+      "live_url": null,
+      "language": "TypeScript",
+      "key_tech": [
+        "TypeScript"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "stage": "Actively Developing",
+      "stage_badge": "Active",
+      "days_since_push": 0,
+      "pushed_at": "2026-12-20T12:28:30Z",
+      "featured": false,
+      "complexity_tier": "Standard"
+    },
+    {
+      "name": "opspilot-service-intelligence",
+      "title": "opspilot service intelligence",
+      "category": "Modern Reactive Web",
+      "description": "OpsPilot: operations dashboard and API for 30 days of service usage data",
+      "html_url": "https://github.com/CHIRAG-GOUR/opspilot-service-intelligence",
+      "live_url": null,
+      "language": "TypeScript",
+      "key_tech": [
+        "TypeScript"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "stage": "Actively Developing",
+      "stage_badge": "Active",
+      "days_since_push": 0,
+      "pushed_at": "2026-12-20T11:44:13Z",
+      "featured": false,
+      "complexity_tier": "Standard"
+    },
     {
       "name": "ZeePrep-MobileApp",
       "title": "ZeePrep \u2014 Mobile Learning Application",
@@ -255,7 +295,7 @@
       "forks": 0,
       "stage": "Maintained & Stable",
       "stage_badge": "Maintained",
-      "days_since_push": 114,
+      "days_since_push": 115,
       "pushed_at": "2026-08-27T10:28:37Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -275,7 +315,7 @@
       "forks": 0,
       "stage": "Actively Developing",
       "stage_badge": "Active",
-      "days_since_push": 7,
+      "days_since_push": 8,
       "pushed_at": "2026-12-12T11:27:27Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -296,7 +336,7 @@
       "stage": "Actively Developing",
       "stage_badge": "Active",
       "days_since_push": 0,
-      "pushed_at": "2026-12-20T03:24:16Z",
+      "pushed_at": "2026-12-20T09:53:20Z",
       "featured": false,
       "complexity_tier": "Standard"
     },
@@ -370,7 +410,7 @@
       "forks": 0,
       "stage": "Actively Developing",
       "stage_badge": "Active",
-      "days_since_push": 0,
+      "days_since_push": 1,
       "pushed_at": "2026-12-19T11:49:04Z",
       "featured": true,
       "complexity_tier": "High"
@@ -607,7 +647,7 @@
       "forks": 0,
       "stage": "Maintained & Stable",
       "stage_badge": "Maintained",
-      "days_since_push": 129,
+      "days_since_push": 130,
       "pushed_at": "2026-08-12T11:48:52Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -627,7 +667,7 @@
       "forks": 0,
       "stage": "Maintained & Stable",
       "stage_badge": "Maintained",
-      "days_since_push": 135,
+      "days_since_push": 136,
       "pushed_at": "2026-08-06T11:38:49Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -647,7 +687,7 @@
       "forks": 0,
       "stage": "Maintained & Stable",
       "stage_badge": "Maintained",
-      "days_since_push": 145,
+      "days_since_push": 146,
       "pushed_at": "2026-07-27T10:04:21Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -691,7 +731,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 152,
+      "days_since_push": 153,
       "pushed_at": "2026-07-20T11:20:42Z",
       "featured": false,
       "complexity_tier": "Medium"
@@ -711,7 +751,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 152,
+      "days_since_push": 153,
       "pushed_at": "2026-07-20T09:57:31Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -791,7 +831,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 165,
+      "days_since_push": 166,
       "pushed_at": "2026-07-07T10:11:24Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -950,7 +990,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 242,
+      "days_since_push": 243,
       "pushed_at": "2026-04-21T10:14:07Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -975,7 +1015,7 @@
       "forks": 0,
       "stage": "Showcase / Simulation",
       "stage_badge": "Showcase",
-      "days_since_push": 247,
+      "days_since_push": 248,
       "pushed_at": "2026-04-16T11:01:16Z",
       "featured": true,
       "complexity_tier": "Showcase"
@@ -995,7 +1035,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 247,
+      "days_since_push": 248,
       "pushed_at": "2026-04-16T10:06:51Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -1055,7 +1095,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 257,
+      "days_since_push": 258,
       "pushed_at": "2026-04-06T12:06:24Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -1075,7 +1115,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 260,
+      "days_since_push": 261,
       "pushed_at": "2026-04-03T11:20:20Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -1235,7 +1275,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 277,
+      "days_since_push": 278,
       "pushed_at": "2026-03-17T11:29:25Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -1320,7 +1360,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 287,
+      "days_since_push": 288,
       "pushed_at": "2026-03-07T11:05:39Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -1380,7 +1420,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 295,
+      "days_since_push": 296,
       "pushed_at": "2026-02-27T11:14:10Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -1420,7 +1460,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 309,
+      "days_since_push": 310,
       "pushed_at": "2026-02-13T11:47:57Z",
       "featured": false,
       "complexity_tier": "Standard"
@@ -1438,7 +1478,7 @@
       "forks": 0,
       "stage": "Foundational Archive",
       "stage_badge": "Archived",
-      "days_since_push": 429,
+      "days_since_push": 430,
       "pushed_at": "2025-10-16T11:35:23Z",
       "featured": false,
       "complexity_tier": "Standard"
