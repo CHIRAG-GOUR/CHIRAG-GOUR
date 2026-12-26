@@ -67,14 +67,14 @@
 
 <br/><br/>
 
-<a href="https://podcast-tool-new.vercel.app"><img src="assets/generated/game/level-1.svg" alt="World 3-1 · Podcast AI Studio" width="49%"/></a>
-<a href="https://github.com/CHIRAG-GOUR/SaltyRevamp"><img src="assets/generated/game/level-2.svg" alt="World 3-2 · Salty × Skillizee" width="49%"/></a>
+<a href="https://github.com/CHIRAG-GOUR/SaltyRevamp"><img src="assets/generated/game/level-1.svg" alt="World 3-1 · Salty × Skillizee" width="49%"/></a>
+<a href="https://github.com/CHIRAG-GOUR/Eat-Better-Internship"><img src="assets/generated/game/level-2.svg" alt="World 3-2 · Eat Better" width="49%"/></a>
 <br/>
-<a href="https://github.com/CHIRAG-GOUR/Eat-Better-Internship"><img src="assets/generated/game/level-3.svg" alt="World 3-3 · Eat Better" width="49%"/></a>
-<a href="https://olympiad-activities.web.app"><img src="assets/generated/game/level-4.svg" alt="World 3-4 · Olympiad Digital Examination" width="49%"/></a>
+<a href="https://olympiad-activities.web.app"><img src="assets/generated/game/level-3.svg" alt="World 3-3 · Olympiad Digital Examination" width="49%"/></a>
+<a href="https://github.com/CHIRAG-GOUR/Mangalyan-India"><img src="assets/generated/game/level-4.svg" alt="World 3-4 · Celestial Launch" width="49%"/></a>
 <br/>
-<a href="https://github.com/CHIRAG-GOUR/Mangalyan-India"><img src="assets/generated/game/level-5.svg" alt="World 3-5 · Celestial Launch" width="49%"/></a>
-<a href="https://github.com/CHIRAG-GOUR/SolarSystem3js"><img src="assets/generated/game/level-6.svg" alt="World 3-6 · Solaris" width="49%"/></a>
+<a href="https://github.com/CHIRAG-GOUR/SolarSystem3js"><img src="assets/generated/game/level-5.svg" alt="World 3-5 · Solaris" width="49%"/></a>
+<a href="https://github.com/CHIRAG-GOUR/physicsmotion2"><img src="assets/generated/game/level-6.svg" alt="World 3-6 · Physics Motion 2" width="49%"/></a>
 
 <br/><br/>
 
@@ -162,7 +162,7 @@
 
 <br/><br/>
 
-<sub>🕹️ this README is a cartridge — re-rendered every 2 hours by <a href="https://github.com/CHIRAG-GOUR/CHIRAG-GOUR/tree/main/engine">a Python engine</a> · no JavaScript was harmed · last sync 2026-12-26 04:20:49 UTC</sub>
+<sub>🕹️ this README is a cartridge — re-rendered every 2 hours by <a href="https://github.com/CHIRAG-GOUR/CHIRAG-GOUR/tree/main/engine">a Python engine</a> · no JavaScript was harmed · last sync 2026-12-26 12:19:44 UTC</sub>
 <br/>
 <sub><a href="#top">▲ back to title screen</a></sub>
 
